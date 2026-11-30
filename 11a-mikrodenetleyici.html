@@ -1,0 +1,36 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Mikrodenetleyici - 11-A Bilişim</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/mikro.css">
+</head>
+<body>
+<div id="l-app">
+  <div class="topbar-nav">
+    <a class="back-btn" href="11a.html">◀ 11-A Dersler</a>
+    <a class="back-btn" href="index.html">🏠 Ana Ekran</a>
+  </div>
+  <div class="mod-tabs" role="tablist" aria-label="Konu Seçimi">
+    <button class="mod-btn active" id="tab-num" role="tab" aria-selected="true">
+      <span>1. Sayı Sistemleri</span>
+      <span class="mod-badge" id="badge-num">0 / 6</span>
+    </button>
+    <button class="mod-btn" id="tab-logic" role="tab" aria-selected="false">
+      <span>2. Lojik Kapılar</span>
+      <span class="mod-badge" id="badge-logic">0 / 8</span>
+    </button>
+  </div>
+  <h1 id="main-title">Sayı Sistemleri</h1>
+  <p class="mut" id="main-sub" style="margin-top:0">2’lik, 10’luk ve 16’lık. Dokun, dene, öğren.</p>
+  <div id="steps"></div>
+  <div class="card" id="head"></div>
+  <div id="box"></div>
+  <div id="nav"></div>
+</div>
+<script src="js/mikro.js"></script>
+</body>
+</html>
