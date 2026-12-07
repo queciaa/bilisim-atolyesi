@@ -46,6 +46,123 @@
     show();
   }
 
+  function matchingGame(box, rounds, finish) {
+    let roundIndex = 0;
+    let score = 0;
+    let matchedCount = 0;
+    let selectedTerm = null;
+    let selectedDef = null;
+
+    const showRound = () => {
+      box.innerHTML = '';
+      matchedCount = 0;
+      selectedTerm = null;
+      selectedDef = null;
+
+      const round = rounds[roundIndex];
+      const game = make('div', 'match-game');
+      game.innerHTML = `
+        <div class="match-stats">
+          <span class="match-badge">Tur: ${roundIndex + 1} / ${rounds.length}</span>
+          <span class="match-badge">Puan: ${score}</span>
+        </div>
+        <div class="match-board">
+          <div><div class="match-title">Kod / Bileşen</div><div class="match-list" data-terms></div></div>
+          <div><div class="match-title">Görevi / Açıklaması</div><div class="match-list" data-defs></div></div>
+        </div>
+        <div class="match-feedback">Bir kavram ve karşılığı olan açıklamayı seç.</div>
+      `;
+
+      const terms = game.querySelector('[data-terms]');
+      const defs = game.querySelector('[data-defs]');
+      shuffle(round).forEach(pair => {
+        const button = make('button', 'match-item match-term', pair.term);
+        button.type = 'button';
+        button.dataset.id = pair.id;
+        button.onclick = () => selectTerm(button);
+        terms.append(button);
+      });
+      shuffle(round).forEach(pair => {
+        const button = make('button', 'match-item', pair.def);
+        button.type = 'button';
+        button.dataset.id = pair.id;
+        button.onclick = () => selectDef(button);
+        defs.append(button);
+      });
+
+      box.append(game);
+      const feedback = game.querySelector('.match-feedback');
+
+      function selectTerm(button) {
+        if (button.disabled) return;
+        game.querySelectorAll('[data-terms] .match-item').forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected');
+        selectedTerm = button;
+        checkMatch();
+      }
+
+      function selectDef(button) {
+        if (button.disabled) return;
+        game.querySelectorAll('[data-defs] .match-item').forEach(item => item.classList.remove('selected'));
+        button.classList.add('selected');
+        selectedDef = button;
+        checkMatch();
+      }
+
+      function checkMatch() {
+        if (!selectedTerm || !selectedDef) return;
+        if (selectedTerm.dataset.id === selectedDef.dataset.id) {
+          selectedTerm.classList.remove('selected');
+          selectedDef.classList.remove('selected');
+          selectedTerm.classList.add('matched');
+          selectedDef.classList.add('matched');
+          selectedTerm.disabled = true;
+          selectedDef.disabled = true;
+          score += 10;
+          matchedCount++;
+          game.querySelector('.match-stats').lastElementChild.textContent = `Puan: ${score}`;
+          feedback.textContent = 'Doğru eşleştirme! (+10 puan)';
+          feedback.className = 'match-feedback match-success';
+          selectedTerm = null;
+          selectedDef = null;
+
+          if (matchedCount === round.length) {
+            const next = make('button', 'l-btn', roundIndex < rounds.length - 1 ? 'Sonraki tur ➔' : 'Çalışmayı tamamla');
+            next.type = 'button';
+            next.onclick = () => {
+              if (roundIndex < rounds.length - 1) {
+                roundIndex++;
+                showRound();
+              } else {
+                box.innerHTML = '';
+                box.append(make('div', 'card', `<h4>Tebrikler! Tüm kavramları eşleştirdin.</h4><p class="mut">Toplam puan: ${score} / 150</p>`));
+                finish();
+              }
+            };
+            game.append(next);
+          }
+        } else {
+          const termButton = selectedTerm;
+          const defButton = selectedDef;
+          termButton.classList.add('wrong');
+          defButton.classList.add('wrong');
+          score = Math.max(0, score - 2);
+          game.querySelector('.match-stats').lastElementChild.textContent = `Puan: ${score}`;
+          feedback.textContent = 'Yanlış eşleştirme, tekrar dene! (-2 puan)';
+          feedback.className = 'match-feedback match-error';
+          selectedTerm = null;
+          selectedDef = null;
+          setTimeout(() => {
+            termButton.classList.remove('wrong', 'selected');
+            defButton.classList.remove('wrong', 'selected');
+          }, 450);
+        }
+      }
+    };
+
+    showRound();
+  }
+
   const topics = [
     {
       t: 'Mobil Uygulamalar',
@@ -66,6 +183,44 @@
       tasks: [
         'Her gün kullandığım üç mobil uygulamayı ve ne işe yaradıklarını yazdım.',
         'Kendi uygulama fikrimin hangi sorunu çözeceğini bir cümleyle açıkladım.'
+      ]
+    },
+    {
+      t: 'Temel Kavramlar',
+      h: 'Flutter temel kavramlarını eşleştir',
+      p: 'Kod ve bileşen adlarını doğru açıklamalarıyla eşleştir.',
+      content: `<h3>Flutter uygulamasının temel parçaları</h3>
+        <p>Bu çalışmada Flutter ekranlarının iskeleti, yerleşim araçları ve sayfa geçişleriyle ilgili kavramları tekrar edeceksin.</p>
+        <p>Her turda soldaki kavramı seçip sağdaki açıklamasıyla eşleştir. Her doğru eşleştirme 10 puan kazandırır; yanlış denemeler 2 puan düşürür.</p>`,
+      quizTitle: 'Çalışma: Temel kavram eşleştirme',
+      matchingPairs: [
+        [
+          { id: 1, term: 'import material', def: 'Kodda kullanacağımız hazır bileşenlerin deposudur.' },
+          { id: 2, term: 'void main / runApp()', def: 'Uygulamayı başlatır ve ekranda çalıştırır.' },
+          { id: 3, term: 'MaterialApp', def: 'Uygulamanın dış çerçevesini, temasını ve sayfa yapısını taşır.' },
+          { id: 4, term: 'Scaffold', def: 'Tek ekranın temel iskeletidir (AppBar ve body içerir).' },
+          { id: 5, term: 'AppBar', def: 'Ekranın en üstündeki renkli başlık çubuğudur.' }
+        ],
+        [
+          { id: 6, term: 'backgroundColor', def: 'Bileşenin arka plan rengini belirler (Colors.purple vb.).' },
+          { id: 7, term: 'Center', def: 'İçine konulan nesneyi ekranın ortasına hizalar.' },
+          { id: 8, term: 'Container', def: 'İçindeki elemanlara boyut, renk ve özellik veren kutudur.' },
+          { id: 9, term: 'Column', def: 'İçine yazılan elemanları alt alta sıralar.' },
+          { id: 10, term: 'Icon', def: 'Ekrana hazır simge / ikon ekler.' }
+        ],
+        [
+          { id: 11, term: 'Text / TextStyle', def: 'Ekrana yazı yazar; yazı boyutunu ve kalınlığını değiştirir.' },
+          { id: 12, term: 'ElevatedButton', def: 'Tıklanabilir buton oluşturur (onPressed özelliğini alır).' },
+          { id: 13, term: 'Card', def: 'İkon, başlık ve alt açıklamayı şık bir kutuda birleştirir.' },
+          { id: 14, term: 'Navigator.push', def: 'Butona basıldığında ileri (yeni) sayfaya gider.' },
+          { id: 15, term: 'Navigator.pop', def: 'Butona basıldığında önceki sayfaya geri döner.' }
+        ]
+      ],
+      activity: 'Uygulama: Temel kavramları kodda bul',
+      tasks: [
+        'Flutter projesindeki MaterialApp ve Scaffold kullanımını buldum.',
+        'Bir sayfada Column veya Row ile en az iki bileşeni sıraladım.',
+        'Uygulamada ElevatedButton ve onPressed kullanımını inceleyip açıkladım.'
       ]
     },
     {
@@ -272,10 +427,17 @@ print('Ders: $ders');</code></pre>`,
     box.append(quizBox);
     const startQuiz = () => {
       quizBox.innerHTML = '';
-      quiz(quizBox, topic.questions, () => {
-        doneQuizzes.add(topicIndex);
-        finishTopicPart(topicIndex);
-      });
+      if (topic.matchingPairs) {
+        matchingGame(quizBox, topic.matchingPairs, () => {
+          doneQuizzes.add(topicIndex);
+          finishTopicPart(topicIndex);
+        });
+      } else {
+        quiz(quizBox, topic.questions, () => {
+          doneQuizzes.add(topicIndex);
+          finishTopicPart(topicIndex);
+        });
+      }
     };
     if (doneQuizzes.has(topicIndex)) {
       const completed = make('div', 'card', '<h4>Bilgi çalışması tamamlandı ✓</h4>');
