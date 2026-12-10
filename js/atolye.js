@@ -423,6 +423,152 @@
     st.append(sc, fr); tell(byName ? 'Dosya adının sonuna bak: .mp3 müzik, .jpg resim, .docx belge, .exe virüs. Klasöre sürükle.' : 'Dosyayı doğru klasöre sürükle. Önce dosyaya, sonra klasöre dokunabilirsin de.');
   }
 
+  /* 10 BİLGİSAYAR DONANIMLARINI TANIMA */
+  const HW = [
+    { id: 'mouse', e: '🖱️', n: 'Fare', role: 'input', fn: 'İmleci hareket ettirir ve seçim yapmayı sağlar.' },
+    { id: 'keyboard', e: '⌨️', n: 'Klavye', role: 'input', fn: 'Yazı ve komutları bilgisayara girmeyi sağlar.' },
+    { id: 'microphone', e: '🎤', n: 'Mikrofon', role: 'input', fn: 'Sesi bilgisayara aktarır.' },
+    { id: 'webcam', e: '📷', n: 'Web kamerası', role: 'input', fn: 'Görüntüyü bilgisayara aktarır.' },
+    { id: 'monitor', e: '🖥️', n: 'Monitör', role: 'output', fn: 'Görüntüyü ekranda gösterir.' },
+    { id: 'printer', e: '🖨️', n: 'Yazıcı', role: 'output', fn: 'Dijital belge ve resimleri kâğıda basar.' },
+    { id: 'speaker', e: '🔊', n: 'Hoparlör', role: 'output', fn: 'Bilgisayarın sesini dışarı verir.' },
+    { id: 'usb', e: '💾', n: 'USB bellek', role: 'storage', fn: 'Dosyaları taşınabilir biçimde saklar.' },
+    { id: 'ram', e: '🧩', n: 'RAM', role: 'storage', fn: 'Çalışan programların verilerini geçici olarak tutar.' },
+    { id: 'disk', e: '💽', n: 'Sabit disk', role: 'storage', fn: 'Dosya ve programları uzun süre saklar.' },
+    { id: 'cpu', e: '🧠', n: 'İşlemci', role: 'process', fn: 'Komutları işler ve hesaplama yapar.' },
+    { id: 'case', e: '🗄️', n: 'Kasa', role: 'case', fn: 'Bilgisayarın içindeki parçaları bir arada tutar ve korur.' }
+  ];
+  const HW_ROLES = [
+    { id: 'input', n: 'GİRİŞ', d: 'Bilgisayara bilgi verir', c: 'input' },
+    { id: 'process', n: 'İŞLEM', d: 'Bilgiyi işler, hesaplar', c: 'process' },
+    { id: 'storage', n: 'DEPOLAMA', d: 'Bilgiyi saklar', c: 'storage' },
+    { id: 'output', n: 'ÇIKIŞ', d: 'Sonucu bize gösterir', c: 'output' },
+    { id: 'case', n: 'KASA', d: 'İç parçaları korur', c: 'case' }
+  ];
+  const HW_LEVELS = [
+    ['mouse', 'keyboard', 'monitor', 'printer'],
+    ['microphone', 'webcam', 'speaker', 'usb'],
+    ['cpu', 'ram', 'disk', 'case'],
+    HW.map(x => x.id),
+    HW.map(x => x.id)
+  ];
+  function hardware(l, st) {
+    const items = sh(HW.filter(x => HW_LEVELS[l - 1].includes(x.id))), placed = new Set();
+    let selected = null, phase = 'sort';
+    const wrap = el('div', 'hw-activity');
+    const purpose = el('div', 'paper hw-purpose', '<b>Etkinliğin amacı:</b> Bilgisayar donanımlarını görevlerine göre sınıflandırmak ve her parçanın ne işe yaradığını öğrenmek.');
+    const title = el('div', 'hw-title', 'Bilgisayarın parçalarını tanı');
+    const help = el('div', 'mut hw-help');
+    const zones = el('div', 'hw-zones');
+    const cards = el('div', 'hw-cards');
+    const roleBins = {};
+
+    HW_ROLES.forEach(role => {
+      const box = el('section', `hw-role ${role.c}`, `<div class="hw-role-head"><b>${role.n}</b><span>${role.d}</span></div>`);
+      box.dataset.role = role.id;
+      const bin = el('div', 'hw-bin', '<span class="hw-placeholder">Kartı buraya bırak</span>');
+      bin.dataset.role = role.id;
+      bin.tabIndex = 0;
+      bin.setAttribute('aria-label', `${role.n} bölümü: ${role.d}`);
+      bin.addEventListener('keydown', e => {
+        if (phase === 'sort' && selected && (e.key === 'Enter' || e.key === ' ')) {
+          e.preventDefault();
+          place(selected, role.id);
+        }
+      });
+      roleBins[role.id] = bin;
+      box.append(bin);
+      box.addEventListener('click', () => {
+        if (phase === 'sort' && selected) place(selected, role.id);
+      });
+      zones.append(box);
+    });
+
+    function place(node, role) {
+      if (phase !== 'sort' || !node || node.dataset.done) return;
+      const item = HW.find(x => x.id === node.dataset.id);
+      if (item.role !== role) {
+        bad(node);
+        tell(`Tekrar düşün: ${item.n} bilgisayara bilgi mi verir, bilgiyi mi işler ya da saklar, yoksa sonucu mu gösterir?`);
+        return;
+      }
+      node.dataset.done = 'true';
+      node.classList.remove('selected');
+      placed.add(item.id);
+      if (selected === node) selected = null;
+      const bin = roleBins[role];
+      bin.querySelector('.hw-placeholder')?.remove();
+      bin.append(node);
+      node.classList.add('placed');
+      if (placed.size === items.length) {
+        phase = 'quiz';
+        help.textContent = 'Şimdi her parçanın görevini seç.';
+        tell('Hepsini doğru sınıflandırdın! Şimdi parçaların ne işe yaradığını bul.');
+        setTimeout(() => askFunction(0), 650);
+      } else {
+        tell(`Doğru! ${item.n} için uygun bölümü buldun. Sıradaki kartı seç.`);
+      }
+    }
+
+    items.forEach(item => {
+      const card = el('button', 'hw-card', `<span class="hw-icon">${item.e}</span><b>${item.n}</b>`);
+      card.type = 'button';
+      card.dataset.id = item.id;
+      card.onclick = () => {
+        if (phase !== 'sort' || card.dataset.done) return;
+        if (selected) selected.classList.remove('selected');
+        selected = card;
+        card.classList.add('selected');
+        tell(`${item.n} kartını uygun bölüme sürükle veya önce karta, sonra bölüme dokun.`);
+      };
+      drag(card, target => {
+        const zone = target && target.closest('.hw-bin');
+        if (zone) place(card, zone.dataset.role);
+      });
+      cards.append(card);
+    });
+
+    function askFunction(index) {
+      if (!st.isConnected) return;
+      if (index >= items.length) {
+        win('Donanımları çok iyi tanıyorsun!');
+        return;
+      }
+      const item = items[index];
+      const choices = sh([item, ...sh(HW.filter(x => x.id !== item.id)).slice(0, 2)]);
+      const quiz = el('div', 'paper hw-quiz');
+      const progress = el('div', 'hw-progress', `İşlev eşleştirme · ${index + 1} / ${items.length}`);
+      const question = el('div', 'hw-question', `<span>${item.e}</span><div><b>${item.n}</b><small>Ne işe yarar?</small></div>`);
+      const answers = el('div', 'hw-answers');
+      choices.forEach(choice => {
+        const button = el('button', 'btn alt hw-answer', choice.fn);
+        button.type = 'button';
+        button.onclick = () => {
+          if (button.disabled) return;
+          if (choice.id === item.id) {
+            [...answers.children].forEach(x => { x.disabled = true; });
+            button.classList.add('hw-correct');
+            pass(1);
+            tell(`Doğru! ${item.fn}`);
+            setTimeout(() => askFunction(index + 1), 900);
+          } else {
+            bad(button);
+            tell(`Bir daha dene. İpucu: ${item.n}, ${HW_ROLES.find(x => x.id === item.role).d.toLowerCase()}.`);
+          }
+        };
+        answers.append(button);
+      });
+      quiz.append(progress, question, answers);
+      st.replaceChildren(wrap);
+      wrap.replaceChildren(purpose, title, help, quiz);
+    }
+
+    help.textContent = 'Kartları sürükleyip doğru bölüme bırak. Dokunmatik ekranda karta ve ardından bölüme dokunabilirsin.';
+    wrap.append(purpose, title, help, zones, el('div', 'hw-cut-title', '✂ Kartlar · uygun bölüme yerleştir'), cards);
+    st.append(wrap);
+    tell('Bilgisayar parçalarını görevlerine göre sınıflandır. Kartı sürükle veya karta ve bölüme sırayla dokun.');
+  }
+
   const G = [
     { id: 'px', n: 'Piksel Boyama', e: '🎨', c: '#ff9bb8', d: 'Resmi renklerle tamamla', run: pixel },
     { id: 'gz', n: 'Gizli Resmi Bul', e: '🔍', c: '#9fe3ff', d: 'Karışıklıkta doğru aygıtı yakala', run: hidden },
@@ -432,7 +578,8 @@
     { id: 'kc', n: 'Mini Kaçış Odası', e: '🗝️', c: '#d3c2ff', d: 'Bulmacaları çöz, odadan kaç', run: escape },
     { id: 'gv', n: 'Güvenli mi, Tehlikeli mi?', e: '🛡️', c: '#c9f7da', d: 'Kartı kalkana veya çöpe at', run: safe },
     { id: 'rb', n: 'Robotu Bataryaya Ulaştır', e: '🤖', c: '#bfe4ff', d: 'Yön komutlarını sırala', run: robot },
-    { id: 'dy', n: 'Dosyaları Düzenle', e: '🗂️', c: '#ffe0b3', d: 'Dosyayı doğru klasöre at', run: files }
+    { id: 'dy', n: 'Dosyaları Düzenle', e: '🗂️', c: '#ffe0b3', d: 'Dosyayı doğru klasöre at', run: files },
+    { id: 'hd', n: 'Bilgisayarın Parçalarını Tanı', e: '🧠', c: '#ffe27a', d: 'Donanımları sınıflandır, işlevlerini öğren', run: hardware }
   ];
   G.forEach(g => g.lv = g.id == 'px' ? 10 : 5);
   home();
