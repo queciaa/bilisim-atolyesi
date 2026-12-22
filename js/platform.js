@@ -13,6 +13,7 @@
     mikro_logic: 9,
     mobil: 7,
     grafik: 6,
+    web: 8,
     atolye: 55
   };
 
@@ -23,11 +24,14 @@
         mikro_num: [],
         mikro_logic: [],
         mobil: [],
-        grafik: []
+        grafik: [],
+        web: []
       },
       mobilQuizzes: [],
       mobilTasks: {},
       grafikTasks: [],
+      webQuizzes: [],
+      webTasks: {},
       atolyeStars: {},
       quizResults: {},
       wrongBank: {},
@@ -59,6 +63,8 @@
           ...(parsed.completedTopics || {})
         },
         mobilTasks: parsed.mobilTasks || {},
+        webQuizzes: parsed.webQuizzes || [],
+        webTasks: parsed.webTasks || {},
         atolyeStars: parsed.atolyeStars || {},
         quizResults: parsed.quizResults || {},
         wrongBank: parsed.wrongBank || {},
@@ -128,6 +134,29 @@
     setGrafikTasks(taskSet) {
       const s = readState();
       s.grafikTasks = [...taskSet];
+      writeState(s);
+    },
+
+    getWebQuizzes() {
+      return new Set(readState().webQuizzes || []);
+    },
+
+    markWebQuizDone(topicIndex) {
+      const s = readState();
+      if (!s.webQuizzes) s.webQuizzes = [];
+      uniqueAdd(s.webQuizzes, topicIndex);
+      writeState(s);
+    },
+
+    getWebTasks(topicIndex) {
+      const s = readState();
+      return new Set((s.webTasks && s.webTasks[String(topicIndex)]) || []);
+    },
+
+    setWebTasks(topicIndex, taskSet) {
+      const s = readState();
+      if (!s.webTasks) s.webTasks = {};
+      s.webTasks[String(topicIndex)] = [...taskSet];
       writeState(s);
     },
 
@@ -207,6 +236,11 @@
         const total = COURSE_TOTALS.grafik;
         return { done, total, percent: total ? Math.round((done / total) * 100) : 0 };
       }
+      if (courseId === 'web') {
+        const done = (s.completedTopics.web || []).length;
+        const total = COURSE_TOTALS.web;
+        return { done, total, percent: total ? Math.round((done / total) * 100) : 0 };
+      }
       if (courseId === 'atolye') {
         const done = Object.keys(s.atolyeStars || {}).length;
         const total = COURSE_TOTALS.atolye;
@@ -220,10 +254,11 @@
       const mikro = this.getCourseProgress('mikro');
       const mobil = this.getCourseProgress('mobil');
       const grafik = this.getCourseProgress('grafik');
+      const web = this.getCourseProgress('web');
       const atolye = this.getCourseProgress('atolye');
 
-      const completedTopics = mikro.done + mobil.done + grafik.done;
-      const totalTopics = mikro.total + mobil.total + grafik.total;
+      const completedTopics = mikro.done + mobil.done + grafik.done + web.done;
+      const totalTopics = mikro.total + mobil.total + grafik.total + web.total;
       const solvedTests = Object.keys(s.quizResults || {}).length;
       const totalCorrect = s.totals.correct || 0;
       const totalWrong = s.totals.wrong || 0;
@@ -607,7 +642,7 @@
       el.style.width = `${overall.percent}%`;
     });
 
-    ['mikro', 'mobil', 'grafik', 'atolye'].forEach(courseId => {
+    ['mikro', 'mobil', 'grafik', 'web', 'atolye'].forEach(courseId => {
       const p = BilisimStore.getCourseProgress(courseId);
       document.querySelectorAll(`[data-course-bar="${courseId}"]`).forEach(el => {
         el.style.width = `${p.percent}%`;

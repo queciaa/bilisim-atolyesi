@@ -13,7 +13,7 @@
   let activeTab = params.get('tab') || 'konu';
   if (!['konu', 'alistirma', 'test', 'karisik'].includes(activeTab)) activeTab = 'konu';
   let activeCourse = params.get('course') || 'all';
-  if (!['all', 'mikro', 'mobil', 'grafik'].includes(activeCourse)) activeCourse = 'all';
+  if (!['all', 'mikro', 'mobil', 'grafik', 'web'].includes(activeCourse)) activeCourse = 'all';
 
   const catalogSec = $('#quiz-catalog-section');
   const activeSec = $('#active-quiz-section');
@@ -61,12 +61,29 @@
       desc: 'Adım adım proje klasörü düzeni ve yedekleme kontrol listesini tamamla.',
       badge: 'Uygulama',
       href: '11a-grafik.html?topic=4'
+    },
+    {
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      title: 'Etkinlik 1: HTML Kodundaki 5 Hatayı Bul',
+      desc: 'Kapanış, liste, görsel, link ve tablo hatalarını incele, açılır cevap anahtarıyla kontrol et.',
+      badge: 'Hata Avı',
+      href: '11a-web.html?topic=5'
+    },
+    {
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      title: 'Etkinlik 2: Taş Fırın Pide & Lahmacun Sipariş Sayfası',
+      desc: 'rowspan/colspan tablo ve sade form elemanlarıyla siparis.html uygulamasını hazırla.',
+      badge: 'Uygulama',
+      href: '11a-web.html?topic=6'
     }
   ];
 
   function getCompiledTests() {
     const mobilAll = Bank.getAllQuestions('mobil');
     const grafikAll = Bank.getAllQuestions('grafik');
+    const webAll = Bank.getAllQuestions('web');
     const mikroNum = Bank.SETS.mikro_num_test;
     const mikroLogic = Bank.SETS.mikro_logic_test;
 
@@ -118,6 +135,16 @@
         href: '11a-grafik.html',
         topicHint: 'Dosya uzantıları, kısayollar ve güvenli çalışma kurallarını düşün.',
         questions: grafikAll
+      },
+      {
+        id: 'web_genel_test',
+        courseId: 'web',
+        courseName: 'Web Programlama',
+        title: 'Web Programlama Konu Testi',
+        desc: 'Dosya uzantıları, HTML5 metin/medya, listeler, linkler, tablolar, iframe, sade formlar ve temel CSS.',
+        href: '11a-web.html',
+        topicHint: 'Etiket niteliklerini (src/href/target/name), rowspan/colspan farkını ve temel CSS özelliklerini hatırla.',
+        questions: webAll
       }
     ];
   }
@@ -362,7 +389,8 @@
         ['all', 'Tüm Dersler'],
         ['mikro', 'Mikrodenetleyici'],
         ['mobil', 'Mobil Uygulamalar'],
-        ['grafik', 'Grafik ve Canlandırma']
+        ['grafik', 'Grafik ve Canlandırma'],
+        ['web', 'Web Programlama']
       ];
       const scopeButtons = [];
 

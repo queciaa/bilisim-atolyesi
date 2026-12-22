@@ -3,47 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Web Tabanlı Uygulama Geliştirme — Bilişim Atölyesi</title>
+<title>Web Tabanlı Uygulama Geliştirme — 11-A Bilişim</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
+<link rel="stylesheet" href="css/web.css">
 </head>
 <body>
 <header class="site-header">
   <div class="site-header-inner">
     <a class="brand-link" href="11a.html">
-      <span class="brand-mark" aria-hidden="true">💻</span>
+      <span class="brand-mark" aria-hidden="true">🌐</span>
       <span class="brand-text">
-        <span>11-A Bilişim</span>
-        <small>Web Tabanlı Uygulama Geliştirme</small>
+        <span>Web Programlama</span>
+        <small>11-A Bilişim · HTML5 &amp; CSS</small>
       </span>
     </a>
     <nav class="desktop-nav" aria-label="11-A gezinme">
       <a href="11a.html">11-A Ana Sayfa</a>
       <a href="11a.html#dersler" class="active">Ders Notları</a>
-      <a href="soru-coz.html">Soru Çöz</a>
+      <a href="soru-coz.html?course=web">Soru Çöz</a>
       <a href="index.html">Sınıf Seçimi</a>
     </nav>
     <a class="header-back" href="11a.html">◀ 11-A</a>
   </div>
 </header>
 
-<main class="page-shell narrow">
-  <section class="card card-note">
-    <span class="tag soon">Yakında</span>
-    <h1 style="margin:10px 0 6px;font-size:clamp(1.5rem,4.5vw,2rem)">🌐 Web Tabanlı Uygulama Geliştirme</h1>
-    <p class="mut">Bu ders için etkileşimli modül henüz eklenmedi. İçeriği buraya ekleyebilirsin.</p>
-    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
-      <a class="btn sm" href="11a.html">◀ 11-A Derslere Dön</a>
-      <a class="btn test-sec sm" href="soru-coz.html">Hazır Soruları Çöz</a>
+<main id="l-app">
+  <section class="course-hero-card">
+    <div class="module-heading">
+      <div>
+        <h1>Web Tabanlı Uygulama Geliştirme</h1>
+        <p class="mut" id="main-sub" style="margin:0">Bölümü seç, HTML5 ve CSS örneklerini incele, alıştırmaları ve uygulama görevlerini tamamla.</p>
+      </div>
+      <span class="mod-badge" id="badge-topic">0 / 8 bölüm tamamlandı</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Ders İlerlemesi</span>
+        <a href="soru-coz.html?course=web" style="font-weight:700;text-decoration:none">✏️ Tüm Soruları Çöz →</a>
+      </div>
+      <div class="progress-track"><div class="progress-fill success" id="course-progress-fill" style="width:0%"></div></div>
     </div>
   </section>
-  <!-- İçerik buraya: css/web.css ve js/web.js dosyalarını oluşturup bağlayabilirsin -->
+
+  <nav id="steps" aria-label="Bölümler"></nav>
+  <section class="card topic-head-card" id="head"></section>
+  <section id="box"></section>
+  <nav id="nav" aria-label="Bölüm gezinme"></nav>
 </main>
 
 <nav class="mobile-bottom-nav" aria-label="11-A mobil alt menü">
   <a href="11a.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>11-A</span></a>
   <a href="11a.html#dersler" class="active"><span class="nav-ico" aria-hidden="true">📘</span><span>Dersler</span></a>
-  <a href="soru-coz.html"><span class="nav-ico" aria-hidden="true">✏️</span><span>Soru Çöz</span></a>
+  <a href="soru-coz.html?course=web"><span class="nav-ico" aria-hidden="true">✏️</span><span>Soru Çöz</span></a>
 </nav>
+
+<script src="js/platform.js"></script>
+<script src="js/question-bank.js"></script>
+<script src="js/web.js"></script>
 </body>
 </html>

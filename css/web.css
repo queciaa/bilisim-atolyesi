@@ -1,0 +1,237 @@
+/* ==========================================================================
+   WEB TABANLI UYGULAMA GELİŞTİRME ÖZEL STİLLERİ
+   Ortak bileşenler css/common.css içinden gelir.
+   ========================================================================== */
+
+.section-card h3:first-child {
+  margin-top: 0;
+}
+
+.exercise-heading {
+  margin: 18px 0 10px;
+  font-size: 1.15rem;
+}
+
+/* Önemli Kural / Uyarı Kutusu */
+.web-callout {
+  background: var(--exercise-soft);
+  border: 1px solid var(--exercise-border);
+  border-left: 4px solid var(--exercise);
+  border-radius: var(--radius-md);
+  padding: 12px 14px;
+  margin: 12px 0;
+  color: var(--ink);
+}
+
+.web-callout strong {
+  color: var(--exercise-ink);
+}
+
+.web-callout.info {
+  background: var(--pri-soft);
+  border-color: var(--pri-border);
+  border-left-color: var(--pri);
+}
+
+.web-callout.info strong {
+  color: var(--pri);
+}
+
+/* Canlı Tarayıcı Önizleme Kutusu */
+.web-preview {
+  background: var(--card);
+  border: 1.5px dashed var(--pri-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 12px 0;
+}
+
+.web-preview-label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-size: 0.78rem;
+  font-weight: 700;
+  text-transform: uppercase;
+  letter-spacing: 0.03em;
+  color: var(--pri);
+  background: var(--pri-soft);
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  margin-bottom: 10px;
+}
+
+/* Sade Form Önizleme Düzeni */
+.web-demo-form {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+
+.web-demo-row {
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+
+.web-demo-row > label {
+  font-weight: 700;
+  font-size: 0.94rem;
+}
+
+.web-demo-inline {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 10px 16px;
+  align-items: center;
+}
+
+.web-demo-inline label {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  font-weight: 400;
+  cursor: pointer;
+}
+
+.web-demo-form input[type="text"],
+.web-demo-form input[type="password"],
+.web-demo-form select,
+.web-demo-form textarea {
+  font: inherit;
+  font-size: 0.94rem;
+  padding: 8px 10px;
+  border: 1.5px solid var(--line-strong);
+  border-radius: var(--radius-sm);
+  background: #FFFFFF;
+  color: var(--ink);
+  max-width: 100%;
+}
+
+.web-demo-form button {
+  align-self: flex-start;
+  font: inherit;
+  font-weight: 700;
+  padding: 9px 16px;
+  border-radius: var(--radius-sm);
+  border: 1.5px solid var(--pri);
+  background: var(--pri);
+  color: #FFFFFF;
+  cursor: pointer;
+}
+
+/* Gizli / Açılır Cevap Anahtarı (Etkinlik 1) */
+.answer-key {
+  margin: 14px 0 6px;
+  border: 1.5px solid var(--success-border);
+  border-radius: var(--radius-md);
+  background: var(--card);
+  overflow: hidden;
+}
+
+.answer-key summary {
+  list-style: none;
+  cursor: pointer;
+  padding: 13px 16px;
+  font-weight: 700;
+  color: var(--success-ink);
+  background: var(--success-soft);
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 10px;
+  min-height: 48px;
+  user-select: none;
+  touch-action: manipulation;
+}
+
+.answer-key summary::-webkit-details-marker {
+  display: none;
+}
+
+.answer-key summary::after {
+  content: "Göster ▼";
+  font-size: 0.84rem;
+  padding: 3px 10px;
+  border-radius: var(--radius-pill);
+  background: var(--card);
+  border: 1px solid var(--success-border);
+  color: var(--success-ink);
+  white-space: nowrap;
+}
+
+.answer-key[open] summary::after {
+  content: "Gizle ▲";
+}
+
+.answer-key-body {
+  padding: 14px 16px;
+  border-top: 1px solid var(--success-border);
+}
+
+.answer-key-body ol {
+  margin: 0 0 12px;
+}
+
+.answer-key-body li {
+  margin: 8px 0;
+}
+
+/* Hata Vurgulu Rozetler */
+.bad-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--danger-soft);
+  color: var(--danger-ink);
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+.good-chip {
+  display: inline-block;
+  padding: 2px 7px;
+  border-radius: 6px;
+  background: var(--success-soft);
+  color: var(--success-ink);
+  font-weight: 700;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.88em;
+}
+
+/* Etkinlik 2 Görev Kartı */
+.brief-box {
+  background: linear-gradient(180deg, var(--exercise-soft) 0%, #FFFFFF 100%);
+  border: 1.5px solid var(--exercise-border);
+  border-radius: var(--radius-md);
+  padding: 14px 16px;
+  margin: 10px 0 14px;
+}
+
+.brief-box h4 {
+  margin: 0 0 6px;
+  color: var(--exercise-ink);
+}
+
+/* CSS Canlı Örnek Kutusu (Bölüm 8) */
+.css-live-sample {
+  background-color: #FFF7EB;
+  color: #172A2E;
+  font-family: Georgia, serif;
+  font-size: 18px;
+  border: 3px solid #126477;
+  border-radius: 10px;
+  padding: 14px 16px;
+}
+
+.css-live-sample h4 {
+  color: #126477;
+  font-size: 22px;
+  margin: 0 0 6px;
+}
+
+.css-live-sample p {
+  margin: 0;
+  font-size: 16px;
+}

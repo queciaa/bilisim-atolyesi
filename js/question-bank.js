@@ -298,6 +298,122 @@
         ['Bir dosya açılmıyorsa ilk olarak neyi kontrol etmelisin?', ['Uzantısını ve uygun programı', 'Ekran parlaklığını', 'Masaüstü duvar kâğıdını'], 'Uzantısını ve uygun programı', 'Dosya türüne uygun bir uygulama gerekir.'],
         ['Okul bilgisayarında çalışmanı korumak için ne yapmalısın?', ['USB belleğe veya buluta yedeklemelisin', 'Yalnızca masaüstüne kaydetmelisin', 'Dosyanın uzantısını silmelisin'], 'USB belleğe veya buluta yedeklemelisin', 'Okul bilgisayarındaki yerel dosyalar silinebilir.']
       ]
+    },
+    web_0: {
+      id: 'web_0',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'Dosya Oluşturma ve Uzantılar',
+      title: 'Dosya Uzantıları ve Adlandırma Kuralları',
+      type: 'exercise',
+      href: '11a-web.html?topic=0',
+      topicHint: 'Web sayfaları .html, stil dosyaları .css uzantılıdır; dosya adlarında küçük harf kullan, Türkçe karakter ve boşluk kullanma.',
+      questions: [
+        ['Bir web sayfasının yapısını (başlık, paragraf, tablo, form) oluşturmak için hangi dosya uzantısı kullanılır?', ['.html', '.css', '.png'], '.html', 'HTML dosyaları .html uzantısıyla kaydedilir.'],
+        ['Web sayfasının renk, yazı tipi ve kenarlık gibi görsel stillerini yazmak için hangi dosya uzantısı kullanılır?', ['.css', '.html', '.mp4'], '.css', 'Stil kuralları .css uzantılı dosyalara (ör. stil.css) yazılır.'],
+        ['Aşağıdaki dosya adlarından hangisi web projesi kurallarına uygundur?', ['siparis-formu.html', 'Sipariş Formu.html', 'ürün listesi.html'], 'siparis-formu.html', 'Küçük harf kullanılmalı; boşluk ve ş, ğ, ü, ö, ç, ı gibi Türkçe karakterler kullanılmamalıdır.'],
+        ['Bir web projesinde tüm HTML, CSS ve görsel dosyalarını nasıl saklamalısın?', ['Proje için açılan tek bir klasör içinde düzenli olarak', 'Her dosyayı farklı bir masaüstü konumuna dağıtarak', 'Uzantılarını silerek tek dosyada'], 'Proje için açılan tek bir klasör içinde düzenli olarak', 'Tüm proje dosyalarının aynı proje klasöründe olması göreli bağlantıların (stil.css, yeni.html vb.) çalışmasını sağlar.']
+      ]
+    },
+    web_1: {
+      id: 'web_1',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'Metin & Medya (HTML5)',
+      title: 'Metin, Görsel, Video ve Ses Etiketleri',
+      type: 'exercise',
+      href: '11a-web.html?topic=1',
+      topicHint: 'h1 en büyük başlıktır; img için src/alt/width, video için controls/muted/&lt;source&gt;, audio için controls/loop/&lt;source&gt; kullanılır.',
+      questions: [
+        ['HTML5’te en büyük ve en önemli ana başlık etiketi hangisidir?', ['&lt;h1&gt;', '&lt;h6&gt;', '&lt;p&gt;'], '&lt;h1&gt;', 'Başlık etiketleri &lt;h1&gt;’den &lt;h6&gt;’ya doğru küçülür.'],
+        ['Metni anlamlı şekilde kalın yapmak ve alt satıra geçmek için sırasıyla hangi etiketler kullanılır?', ['&lt;strong&gt; ve &lt;br&gt;', '&lt;i&gt; ve &lt;hr&gt;', '&lt;p&gt; ve &lt;h2&gt;'], '&lt;strong&gt; ve &lt;br&gt;', '&lt;strong&gt; metni kalın yapar, &lt;i&gt; eğik yapar, &lt;br&gt; ise tek satır aşağı indirir.'],
+        ['&lt;img&gt; etiketinde görselin dosya yolunu ve yüklenemediğinde görünecek alternatif metni hangi nitelikler belirler?', ['src ve alt', 'href ve title', 'name ve target'], 'src ve alt', 'Görsel yolu src, alternatif açıklama metni alt, genişlik ise width ile yazılır.'],
+        ['&lt;video&gt; etiketinde oynat/duraklat çubuklarını göstermek ve videoyu sessiz başlatmak için hangi nitelikler kullanılır?', ['controls ve muted', 'loop ve alt', 'href ve border'], 'controls ve muted', 'controls oynatma denetimlerini gösterir, muted sesi kapalı başlatır; dosya &lt;source&gt; ile verilir.'],
+        ['&lt;audio&gt; etiketinde sesin bittikten sonra başa dönüp sürekli çalmasını sağlayan nitelik hangisidir?', ['loop', 'muted', 'width'], 'loop', 'loop niteliği ses dosyasının sürekli tekrar etmesini sağlar.']
+      ]
+    },
+    web_2: {
+      id: 'web_2',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'Listeler ve Bağlantılar',
+      title: 'Listeler (ul/ol) ve Linkler (a)',
+      type: 'exercise',
+      href: '11a-web.html?topic=2',
+      topicHint: 'ul sırasız, ol sıralı listedir; linklerde href adres verir, target="_blank" yeni sekmede açar, #id sayfa içi geçiş yapar.',
+      questions: [
+        ['İçi boş daire işaretli sırasız liste oluşturmak için hangi kod kullanılır?', ['&lt;ul type="circle"&gt;', '&lt;ol type="i"&gt;', '&lt;li type="circle"&gt;'], '&lt;ul type="circle"&gt;', '&lt;ul&gt; sırasız listedir; type="circle" içi boş çember madde işareti verir.'],
+        ['&lt;ol type="a" start="3"&gt; listesi hangi harfle başlar?', ['c', 'a', 'iii'], 'c', 'type="a" küçük harf kullanır; start="3" 3. harf olan c’den başlatır.'],
+        ['Bir bağlantıyı yeni sekmede açmak ve fare üzerine gelince açıklama göstermek için hangi nitelikler kullanılır?', ['target="_blank" ve title', 'src ve alt', 'name ve border'], 'target="_blank" ve title', 'target="_blank" bağlantıyı yeni sekmede açar, title ipucu metni gösterir.'],
+        ['Aynı sayfa içindeki id="iletisim" bölümüne gitmek için &lt;a&gt; etiketinde href nasıl yazılır?', ['href="#iletisim"', 'href="mailto:iletisim"', 'href="tel:iletisim"'], 'href="#iletisim"', 'Sayfa içi bağlantılarda hedef id’nin başına # işareti konur.'],
+        ['Tıklandığında e-posta uygulamasını açan ve telefon araması başlatan ön ekler sırasıyla hangileridir?', ['mailto: ve tel:', 'http: ve file:', 'src: ve href:'], 'mailto: ve tel:', 'E-posta bağlantısı mailto:, telefon bağlantısı tel: ile başlar.'],
+        ['Bir resmi tıklanabilir bağlantı (resimli link) yapmak için doğru yapı hangisidir?', ['&lt;a href="yeni.html"&gt;&lt;img src="logo.png" alt="Logo"&gt;&lt;/a&gt;', '&lt;img href="yeni.html" src="logo.png"&gt;', '&lt;a src="logo.png"&gt;Tıkla&lt;/a&gt;'], '&lt;a href="yeni.html"&gt;&lt;img src="logo.png" alt="Logo"&gt;&lt;/a&gt;', 'Resimli link için &lt;img&gt; etiketi &lt;a href="..."&gt;...&lt;/a&gt; içine yerleştirilir.']
+      ]
+    },
+    web_3: {
+      id: 'web_3',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'Tablolar ve Iframe',
+      title: 'Tablo Birleştirme ve Iframe Kullanımı',
+      type: 'exercise',
+      href: '11a-web.html?topic=3',
+      topicHint: 'colspan yan yana sütunları, rowspan alt alta satırları birleştirir; link target değeri iframe name değeriyle eşleşir.',
+      questions: [
+        ['Tabloda yan yana duran 3 sütunu tek hücrede birleştirmek için hangi nitelik kullanılır?', ['colspan="3"', 'rowspan="3"', 'cellpadding="3"'], 'colspan="3"', 'colspan sütunları (yatay), rowspan satırları (dikey) birleştirir.'],
+        ['Tabloda alt alta 2 satırı tek hücrede birleştirmek ve başlık hücresi oluşturmak için sırasıyla hangileri kullanılır?', ['rowspan="2" ve &lt;th&gt;', 'colspan="2" ve &lt;td&gt;', 'border="2" ve &lt;tr&gt;'], 'rowspan="2" ve &lt;th&gt;', 'rowspan dikey satır birleştirir; &lt;th&gt; tablo başlık hücresini oluşturur.'],
+        ['Tablo hücre içeriği ile hücre kenarı arasındaki iç boşluğu hangi nitelik belirler?', ['cellpadding', 'border', 'align'], 'cellpadding', 'cellpadding hücre içi boşluğu, border kenarlık kalınlığını, align hizalamayı ayarlar.'],
+        ['Bir &lt;a&gt; bağlantısının sayfadaki &lt;iframe name="cerceve"&gt; içinde açılması için linke ne yazılmalıdır?', ['target="cerceve"', 'name="cerceve"', 'id="cerceve"'], 'target="cerceve"', 'Bağlantının target değeri, hedef iframe’in name değeriyle aynı olmalıdır.'],
+        ['Sayfaya gömülen YouTube &lt;iframe&gt; videosunun tam ekran açılabilmesi için hangi nitelik eklenir?', ['allowfullscreen', 'controls', 'loop'], 'allowfullscreen', 'allowfullscreen niteliği gömülü videoda tam ekran butonuna izin verir.']
+      ]
+    },
+    web_4: {
+      id: 'web_4',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'Form Elemanları (Sade Hali)',
+      title: 'Sade HTML Form Elemanları ve Radio Grupları',
+      type: 'exercise',
+      href: '11a-web.html?topic=4',
+      topicHint: 'Aynı gruptaki radio butonları aynı name değerini alır; şifre gizli görünür, checkbox çoklu seçim sunar.',
+      questions: [
+        ['Formda kullanıcının yazdığı karakterlerin nokta/yıldız şeklinde gizli görünmesi için hangi input türü kullanılır?', ['&lt;input type="password"&gt;', '&lt;input type="text"&gt;', '&lt;input type="radio"&gt;'], '&lt;input type="password"&gt;', 'type="password" girilen şifreyi ekranda maskeleyerek gösterir.'],
+        ['Bir sipariş formunda “Hamur Tipi” ve “Ödeme Yöntemi” için iki ayrı radio grubu yaparken sadece her gruptan 1 seçenek seçilebilmesi için kural nedir?', ['Aynı gruptaki radio’lara aynı name, farklı gruba farklı name verilir', 'Tüm radio’lara aynı name değeri verilir', 'Radio butonlarında name hiç yazılmaz'], 'Aynı gruptaki radio’lara aynı name, farklı gruba farklı name verilir', 'Örneğin hamur seçenekleri name="hamur", ödeme seçenekleri name="odeme" alır.'],
+        ['Kullanıcının birden fazla ek malzeme (kaşar, sucuk, biber) işaretleyebilmesi için hangi eleman kullanılır?', ['&lt;input type="checkbox"&gt;', '&lt;input type="radio"&gt;', '&lt;input type="password"&gt;'], '&lt;input type="checkbox"&gt;', 'checkbox birden fazla seçeneğin aynı anda işaretlenmesine izin verir.'],
+        ['Açılır listeden seçim yaptırmak ve 3 satır 25 sütunluk çok satırlı adres kutusu eklemek için sırasıyla hangi etiketler kullanılır?', ['&lt;select&gt;/&lt;option&gt; ve &lt;textarea rows="3" cols="25"&gt;', '&lt;ul&gt;/&lt;li&gt; ve &lt;input type="text"&gt;', '&lt;table&gt;/&lt;tr&gt; ve &lt;button&gt;'], '&lt;select&gt;/&lt;option&gt; ve &lt;textarea rows="3" cols="25"&gt;', 'Açılır liste &lt;select&gt; ve &lt;option&gt; ile; çok satırlı metin alanı &lt;textarea&gt; ile yapılır.']
+      ]
+    },
+    web_5: {
+      id: 'web_5',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'Etkinlik 1 — 5 Hatayı Bul',
+      title: 'HTML Kodunda Hata Ayıklama',
+      type: 'exercise',
+      href: '11a-web.html?topic=5',
+      topicHint: 'Açılan etiket aynı adla ve / ile kapanır; img için src, a için href kullanılır; li ve tr kapanışlarını unutma.',
+      questions: [
+        ['&lt;h1&gt;Hoş Geldiniz&lt;/h2&gt; satırındaki hata nedir?', ['&lt;h1&gt; ile açılan başlık &lt;/h1&gt; yerine &lt;/h2&gt; ile kapatılmış', '&lt;h1&gt; etiketi hiç kapatılmaz', 'Başlık içine metin yazılamaz'], '&lt;h1&gt; ile açılan başlık &lt;/h1&gt; yerine &lt;/h2&gt; ile kapatılmış', 'Bir etiket hangi adla açıldıysa aynı adla kapatılmalıdır: &lt;h1&gt;...&lt;/h1&gt;.'],
+        ['&lt;img href="pide.jpg" alt="Pide"&gt; kodundaki yanlışlık nasıl düzeltilir?', ['href yerine src yazılmalıdır', 'alt yerine target yazılmalıdır', 'img yerine li yazılmalıdır'], 'href yerine src yazılmalıdır', 'Görselin dosya yolu &lt;img src="pide.jpg" alt="Pide"&gt; şeklinde src ile belirtilir.'],
+        ['&lt;a src="menu.html"&gt;Menü&lt;/a&gt; kodundaki hata nasıl düzeltilir?', ['src yerine href yazılmalıdır', 'a yerine img yazılmalıdır', 'target="cerceve" silinmelidir'], 'src yerine href yazılmalıdır', 'Bağlantı adresi &lt;a&gt; etiketinde her zaman href niteliğiyle yazılır.'],
+        ['Liste maddesinde &lt;li&gt;Ayran veya tablo satırında &lt;tr&gt;&lt;td&gt;Pide&lt;/td&gt; yazıp kapatmayı unutursak hangi etiketler eksiktir?', ['&lt;/li&gt; ve &lt;/tr&gt;', '&lt;/br&gt; ve &lt;/hr&gt;', '&lt;/img&gt; ve &lt;/input&gt;'], '&lt;/li&gt; ve &lt;/tr&gt;', 'Her liste maddesi &lt;/li&gt;, her tablo satırı &lt;/tr&gt; ile düzgün kapatılmalıdır.']
+      ]
+    },
+    web_7: {
+      id: 'web_7',
+      courseId: 'web',
+      courseName: 'Web Programlama',
+      moduleName: 'CSS’e Giriş (stil.css)',
+      title: 'Harici CSS Bağlama ve İlk 5 Özellik',
+      type: 'exercise',
+      href: '11a-web.html?topic=7',
+      topicHint: 'stil.css dosyası head içinde &lt;link rel="stylesheet" href="stil.css"&gt; ile bağlanır; color yazı rengini, background-color arka planı değiştirir.',
+      questions: [
+        ['Harici stil.css dosyasını HTML sayfasına bağlamak için &lt;head&gt; içine hangi etiket yazılır?', ['&lt;link rel="stylesheet" href="stil.css"&gt;', '&lt;a href="stil.css"&gt;CSS&lt;/a&gt;', '&lt;img src="stil.css"&gt;'], '&lt;link rel="stylesheet" href="stil.css"&gt;', 'Harici CSS dosyaları &lt;head&gt; bölümünde &lt;link rel="stylesheet" href="stil.css"&gt; ile bağlanır.'],
+        ['Bir elemanın yazı rengini ve arka plan rengini değiştiren CSS özellikleri sırasıyla hangileridir?', ['color ve background-color', 'font-size ve font-family', 'border ve width'], 'color ve background-color', 'color metin rengini, background-color arka plan rengini belirler.'],
+        ['Yazının büyüklüğünü ve yazı tipini ayarlayan CSS özellikleri sırasıyla hangileridir?', ['font-size ve font-family', 'color ve border', 'background-color ve font-size'], 'font-size ve font-family', 'Örneğin font-size: 20px; boyutu, font-family: Arial, sans-serif; yazı tipini belirler.'],
+        ['Bir kutunun veya tablonun etrafına 2 piksel kalınlığında düz çerçeve çizmek için hangi CSS kuralı yazılır?', ['border: 2px solid #126477;', 'color: 2px solid #126477;', 'font-family: 2px solid #126477;'], 'border: 2px solid #126477;', 'border özelliği kalınlık, çizgi türü (solid) ve renk değerlerini alır.']
+      ]
     }
   };
 
