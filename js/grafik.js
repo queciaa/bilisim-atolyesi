@@ -1,50 +1,9 @@
 (function () {
   const $ = (selector, element = document) => element.querySelector(selector);
-  const make = (tag, className, html) => {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (html != null) element.innerHTML = html;
-    return element;
-  };
-  const shuffle = values => [...values].sort(() => Math.random() - .5);
-
-  function quiz(box, questions, finish) {
-    let index = 0, firstTry = 0;
-    const show = () => {
-      box.innerHTML = '';
-      if (index >= questions.length) {
-        box.append(make('div', 'card', `<h3>Çalışma tamamlandı: ${firstTry} / ${questions.length}</h3><p class="mut">İlk denemede doğru yaptığın soru sayısı. İstersen çalışmayı yeniden çözebilirsin.</p>`));
-        finish();
-        return;
-      }
-      const [question, options, answer, explanation] = questions[index];
-      const card = make('div', 'card', `<p class="mut">Soru ${index + 1} / ${questions.length}</p><h4>${question}</h4>`);
-      let tried = false;
-      shuffle(options).forEach(option => {
-        const button = make('button', 'opt', option);
-        button.type = 'button';
-        button.onclick = () => {
-          if (option === answer) {
-            button.classList.add('ok');
-            if (!tried) firstTry++;
-            card.querySelectorAll('.opt').forEach(item => { item.disabled = true; });
-            card.append(make('p', 'l-msg', `Doğru. ${explanation}`));
-            const next = make('button', 'l-btn', index < questions.length - 1 ? 'Sonraki soru' : 'Çalışmayı bitir');
-            next.type = 'button';
-            next.onclick = () => { index++; show(); };
-            card.append(next);
-          } else {
-            tried = true;
-            button.classList.add('no');
-            button.disabled = true;
-          }
-        };
-        card.append(button);
-      });
-      box.append(card);
-    };
-    show();
-  }
+  const Store = window.BilisimStore;
+  const UI = window.BilisimUI;
+  const SETS = window.BILISIM_QUESTIONS.SETS;
+  const make = UI.make;
 
   const topics = [
     {
@@ -63,11 +22,7 @@
         <p><b>Yazılım</b>, bilgisayara ne yapacağını söyleyen programlardır. İşletim sistemi bilgisayarı yönetir (ör. Windows); Photoshop ve VS Code gibi uygulamalar belirli işler yapar.</p>
         <p><b>Kaydetme kuralı:</b> Çalışmanı diske yazmak için sık sık <kbd>Ctrl + S</kbd> kullan. Kaydedilmeyen değişiklikler bilgisayar kapanınca kaybolabilir.</p>`,
       work: 'Çalışma: Donanım ve yazılımı ayırt et',
-      questions: [
-        ['Bilgisayar kapanınca geçici çalışma alanındaki bilgiler hangi parçada silinir?', ['RAM', 'USB bellek', 'Bulut depolama'], 'RAM', 'RAM geçici bellektir.'],
-        ['Aşağıdakilerden hangisi bir uygulama yazılımıdır?', ['Photoshop', 'Güç kaynağı', 'Anakart'], 'Photoshop', 'Photoshop belirli bir iş için kullanılan yazılımdır.'],
-        ['Çalışmanı kaydetmek için hangi kısayolu kullanırsın?', ['Ctrl + S', 'Ctrl + P', 'Ctrl + A'], 'Ctrl + S', 'Düzenli kaydetmek çalışmanı korur.']
-      ]
+      setKey: 'grafik_0'
     },
     {
       t: 'Diskler ve Dosya Gezgini',
@@ -87,11 +42,7 @@
         <p>Soldan sağa: <b>C:</b> diski → <b>Users</b> → <b>sena</b> → <b>Belgeler</b> → <b>grafik_projeler</b> → <b>calismalar</b> klasörü → <b>afis_v1.psd</b> dosyası.</p>`,
       work: 'Çalışma: Dosya yolunu oku',
       prompt: '<p>Aşağıdaki yolu incele:</p><code class="path">C:\\Users\\sena\\Belgeler\\grafik_projeler\\calismalar\\afis_v1.psd</code>',
-      questions: [
-        ['Dosya hangi diskte bulunuyor?', ['C:', 'D:', 'USB'], 'C:', 'Yol C: sürücüsüyle başlıyor.'],
-        ['Dosyanın adı ve uzantısı hangisidir?', ['afis_v1.psd', 'calismalar', 'grafik_projeler'], 'afis_v1.psd', 'Dosya yolu dosya adı ve uzantısıyla biter.'],
-        ['Dosyanın içinde bulunduğu klasör hangisidir?', ['calismalar', 'Belgeler', 'Users'], 'calismalar', 'Dosya adından hemen önceki klasör calismalar.']
-      ]
+      setKey: 'grafik_1'
     },
     {
       t: 'Dosya ve Klasörler',
@@ -110,11 +61,7 @@
         <p>Klasör dosyaları bir arada tutar. Dosyanın adını .jpg'den .psd'ye çevirmek türünü değiştirmez; doğru tür için programda <b>Farklı Kaydet</b> kullan.</p>
         <p>İyi dosya adı için Türkçe karakter ve boşluk kullanma; küçük harf, alt çizgi ve anlamlı sürüm adı seç: <code>afis_v1.psd</code>, <code>afis_v2.psd</code>. Yeni klasör için <kbd>Ctrl + Shift + N</kbd> kullanabilirsin.</p>`,
       work: 'Çalışma: Uzantı ve dosya adını kontrol et',
-      questions: [
-        ['Saydam arka planı destekleyebilen görsel uzantısı hangisidir?', ['.png', '.jpg', '.mp4'], '.png', 'PNG saydamlığı destekleyebilir.'],
-        ['“Yeni Afiş Çalışması.psd” için uygun bir ad hangisidir?', ['yeni_afis_calismasi.psd', 'Yeni Afiş Çalışması.psd', 'yeni afis son.psd'], 'yeni_afis_calismasi.psd', 'Küçük harf, alt çizgi ve Türkçe karakter içermeyen ad tercih edilir.'],
-        ['Bir JPG dosyasını gerçekten Photoshop çalışma dosyası yapmak için ne yapmalısın?', ['Photoshop ile açıp Farklı Kaydet kullanmak', 'Dosya adının sonuna .psd yazmak', 'Dosyayı başka klasöre taşımak'], 'Photoshop ile açıp Farklı Kaydet kullanmak', 'Uzantıyı değiştirmek dosyanın biçimini dönüştürmez.']
-      ]
+      setKey: 'grafik_2'
     },
     {
       t: 'İndirme ve Güvenlik',
@@ -130,11 +77,7 @@
         <p>İnternette bulunan her görsel serbestçe kullanılamaz. Çalışmalarında görselin kaynağını belirt. Tanımadığın sitelerden program veya crack indirme.</p>
         <p>ZIP dosyasında önce <b>Tümünü ayıkla</b> işlemini yap; arşivin içinden doğrudan çalışmak yerine ayıklanan klasörü kullan.</p>`,
       work: 'Çalışma: Güvenli indirme ve ZIP dosyası',
-      questions: [
-        ['İndirdiğin bir görselin kullanım iznini ve kaynağını nasıl ele almalısın?', ['İzin koşullarını kontrol edip kaynağını yazmalısın', 'Kaynağı gizlemelisin', 'İnternetteki tüm görselleri serbest saymalısın'], 'İzin koşullarını kontrol edip kaynağını yazmalısın', 'Görsellerin kullanım koşullarını kontrol et ve kaynağını belirt.'],
-        ['ZIP arşiviyle çalışmaya başlamadan önce ne yapmalısın?', ['Tümünü ayıkla', 'Uzantıyı .psd yap', 'Arşivi sil'], 'Tümünü ayıkla', 'Önce arşivden çıkar, sonra ayıklanan dosyalarla çalış.'],
-        ['İndirdiğin dosyayı tarayıcıdan hızlıca bulmanın yolu nedir?', ['İndirme listesinden Klasörde göster seçmek', 'Görev Yöneticisi’ni açmak', 'Dosya adını .png yapmak'], 'İndirme listesinden Klasörde göster seçmek', 'Tarayıcıdaki indirme listesi dosyanın konumunu açabilir.']
-      ]
+      setKey: 'grafik_3'
     },
     {
       t: 'Programlar ve Projeler',
@@ -177,33 +120,47 @@
         <h3>Kendini değerlendir</h3>
         <p>Dosya Gezgini'ni açabiliyor, dosyaları düzenleyebiliyor, uzantıları tanıyabiliyor, klasör oluşturabiliyor, çalışmalarını kaydedip yedekleyebiliyor musun? Eksik kalan uygulamaları yeniden dene.</p>`,
       work: 'Çalışma: Soruna uygun çözümü seç',
-      questions: [
-        ['Yanıt vermeyen bir programı kapatmak için hangi aracı kullanabilirsin?', ['Görev Yöneticisi', 'Paint', 'PowerPoint'], 'Görev Yöneticisi', 'Ctrl + Shift + Esc ile açabilirsin.'],
-        ['Yanlışlıkla sildiğin bir dosyayı ilk olarak nerede ararsın?', ['Geri Dönüşüm Kutusu', 'Ayarlar', 'Görev çubuğu'], 'Geri Dönüşüm Kutusu', 'Kutuda dosyaya sağ tıklayıp geri yükleyebilirsin.'],
-        ['Bir dosya açılmıyorsa ilk olarak neyi kontrol etmelisin?', ['Uzantısını ve uygun programı', 'Ekran parlaklığını', 'Masaüstü duvar kâğıdını'], 'Uzantısını ve uygun programı', 'Dosya türüne uygun bir uygulama gerekir.'],
-        ['Okul bilgisayarında çalışmanı korumak için ne yapmalısın?', ['USB belleğe veya buluta yedeklemelisin', 'Yalnızca masaüstüne kaydetmelisin', 'Dosyanın uzantısını silmelisin'], 'USB belleğe veya buluta yedeklemelisin', 'Okul bilgisayarındaki yerel dosyalar silinebilir.']
-      ]
+      setKey: 'grafik_5',
+      isTestTopic: true
     }
   ];
 
-  const doneTopics = new Set();
-  const completedTasks = new Set();
-  let current = 0;
+  const doneTopics = Store.getCompletedTopics('grafik');
+  const completedTasks = Store.getGrafikTasks();
+
+  const urlParams = new URLSearchParams(window.location.search);
+  let current = parseInt(urlParams.get('topic'), 10);
+  if (Number.isNaN(current) || current < 0 || current >= topics.length) current = 0;
 
   function updateProgress() {
+    const pct = Math.round((doneTopics.size / topics.length) * 100);
     $('#badge-topic').textContent = `${doneTopics.size} / ${topics.length} konu tamamlandı`;
+    const fill = $('#course-progress-fill');
+    if (fill) fill.style.width = `${pct}%`;
+
     const nav = $('#nav');
     const previous = nav.querySelector('[data-prev]');
     const next = nav.querySelector('[data-next]');
     const status = nav.querySelector('[data-status]');
     if (previous) previous.disabled = current === 0;
-    if (next) next.disabled = !doneTopics.has(current) || current === topics.length - 1;
-    if (status) status.textContent = doneTopics.has(current) ? 'Bu konunun çalışması tamam ✓' : `Tamamlanan konular: ${doneTopics.size} / ${topics.length}`;
+    if (next) next.disabled = current === topics.length - 1;
+    if (status) {
+      status.textContent = doneTopics.has(current)
+        ? 'Bu konu tamamlandı ✓'
+        : `Konu ${current + 1} / ${topics.length} · Tamamlanan: ${doneTopics.size}`;
+      status.classList.toggle('done', doneTopics.has(current));
+    }
+    const statusPill = $('#head .topic-status-pill');
+    if (statusPill) {
+      statusPill.textContent = doneTopics.has(current) ? 'Tamamlandı ✓' : 'Devam ediyor';
+      statusPill.classList.toggle('done', doneTopics.has(current));
+    }
     renderTopics();
   }
 
   function finishTopic() {
     doneTopics.add(current);
+    Store.markTopicDone('grafik', current);
     updateProgress();
   }
 
@@ -211,7 +168,7 @@
     const steps = $('#steps');
     steps.innerHTML = '';
     topics.forEach((topic, index) => {
-      const button = make('button', 'pill' + (index === current ? ' cur' : '') + (doneTopics.has(index) ? ' ok' : ''), topic.t);
+      const button = make('button', 'pill' + (index === current ? ' cur' : '') + (doneTopics.has(index) ? ' ok' : ''), `${index + 1}. ${topic.t}`);
       button.type = 'button';
       button.setAttribute('aria-current', index === current ? 'step' : 'false');
       button.onclick = () => { current = index; render(); };
@@ -222,15 +179,15 @@
   function navigation() {
     const nav = $('#nav');
     nav.innerHTML = '';
-    const previous = make('button', 'l-btn sec', '◀ Önceki konu');
-    const status = make('span', 'mut', doneTopics.has(current) ? 'Bu konunun çalışması tamam ✓' : `Tamamlanan konular: ${doneTopics.size} / ${topics.length}`);
-    const next = make('button', 'l-btn', current === topics.length - 1 ? 'Son konu' : 'Sonraki konu ▶');
+    const previous = make('button', 'l-btn sec', '◀ Önceki');
+    const status = make('span', 'nav-status' + (doneTopics.has(current) ? ' done' : ''), doneTopics.has(current) ? 'Bu konu tamamlandı ✓' : `Konu ${current + 1} / ${topics.length} · Tamamlanan: ${doneTopics.size}`);
+    const next = make('button', 'l-btn' + (doneTopics.has(current) ? '' : ' sec'), current === topics.length - 1 ? 'Son konu' : 'Sonraki ▶');
     previous.type = next.type = 'button';
     previous.dataset.prev = '';
     next.dataset.next = '';
     status.dataset.status = '';
     previous.disabled = current === 0;
-    next.disabled = !doneTopics.has(current) || current === topics.length - 1;
+    next.disabled = current === topics.length - 1;
     previous.onclick = () => { current--; render(); };
     next.onclick = () => { current++; render(); };
     nav.append(previous, status, next);
@@ -238,26 +195,52 @@
 
   function render() {
     const topic = topics[current];
-    $('#head').innerHTML = `<h2>${topic.h}</h2><p class="mut" style="margin:0">${topic.p}</p>`;
+    const isDone = doneTopics.has(current);
+
+    $('#head').innerHTML = `
+      <div class="topic-head-meta">
+        <span>Konu ${current + 1} / ${topics.length} · ${topic.t}</span>
+        <span class="topic-status-pill ${isDone ? 'done' : ''}">${isDone ? 'Tamamlandı ✓' : 'Devam ediyor'}</span>
+      </div>
+      <h2>${topic.h}</h2>
+      <p class="mut" style="margin:0">${topic.p}</p>
+    `;
+
     const box = $('#box');
     box.innerHTML = '';
-    const lesson = make('div', 'card section-card', topic.content);
-    box.append(lesson, make('h3', 'exercise-heading', topic.work));
+
+    const quickTabs = make('div', 'in-topic-tabs');
+    quickTabs.innerHTML = `
+      <a class="in-topic-tab" href="#sec-anlatim">📘 Konu Anlatımı</a>
+      <a class="in-topic-tab ex" href="#sec-calisma">✏️ ${topic.checklist ? 'Uygulama Görevi' : 'Alıştırma Soruları'}</a>
+    `;
+    box.append(quickTabs);
+
+    const lesson = make('div', 'card card-note section-card', `<span class="sec-tag note">1. Konu Anlatımı &amp; Örnekler</span>${topic.content}`);
+    lesson.id = 'sec-anlatim';
+    UI.wrapTables(lesson);
+    box.append(lesson);
+
+    const workHeading = make('h3', 'exercise-heading', topic.work);
+    workHeading.id = 'sec-calisma';
+    box.append(workHeading);
+
     if (topic.checklist) {
-      const card = make('div', 'card', '<p>Windows Dosya Gezgini ile görevleri bilgisayarında uygula. Kutucuklar yalnızca ilerlemeni takip eder.</p>');
+      const card = make('div', 'card card-try', '<span class="sec-tag try">Birlikte Deneyelim · Uygulama</span><p>Windows Dosya Gezgini ile görevleri bilgisayarında uygula. Kutucuklar yalnızca ilerlemeni takip eder.</p>');
       const list = make('div', 'checklist');
       const message = make('p', 'l-msg', `${completedTasks.size} / ${topic.checklist.length} görev tamamlandı.`);
       topic.checklist.forEach((task, index) => {
-        const label = make('label');
+        const label = make('label', completedTasks.has(index) ? 'is-checked' : '');
         const input = document.createElement('input');
         input.type = 'checkbox';
         input.checked = completedTasks.has(index);
-        input.disabled = doneTopics.has(current);
         input.onchange = () => {
           if (input.checked) completedTasks.add(index);
           else completedTasks.delete(index);
+          label.classList.toggle('is-checked', input.checked);
+          Store.setGrafikTasks(completedTasks);
           const complete = completedTasks.size === topic.checklist.length;
-          message.textContent = complete ? 'Bütün uygulama görevlerini tamamladın.' : `${completedTasks.size} / ${topic.checklist.length} görev tamamlandı.`;
+          message.textContent = complete ? '✓ Bütün uygulama görevlerini tamamladın.' : `${completedTasks.size} / ${topic.checklist.length} görev tamamlandı.`;
           if (complete) finishTopic();
         };
         label.append(input, document.createTextNode(task));
@@ -265,17 +248,29 @@
       });
       card.append(list, message);
       box.append(card);
-      if (doneTopics.has(current)) message.textContent = 'Bütün uygulama görevlerini tamamladın.';
+      if (completedTasks.size === topic.checklist.length) message.textContent = '✓ Bütün uygulama görevlerini tamamladın.';
     } else {
-      if (topic.prompt) box.append(make('div', 'card', topic.prompt));
+      if (topic.prompt) {
+        box.append(make('div', 'card card-example', `<span class="sec-tag example">Örnek Dosya Yolu</span>${topic.prompt}`));
+      }
       const work = make('div');
       box.append(work);
-      quiz(work, topic.questions, finishTopic);
+      const set = SETS[topic.setKey];
+      UI.createQuiz(work, {
+        quizId: set.id,
+        questions: set.questions,
+        mode: topic.isTestTopic ? 'test' : 'exercise',
+        topicHint: set.topicHint,
+        finishLabel: 'Çalışmayı Bitir',
+        onFinish: finishTopic
+      });
     }
+
     navigation();
     updateProgress();
-    $('.pill.cur').scrollIntoView({ inline: 'center', block: 'nearest' });
-    scrollTo(0, 0);
+    const curPill = $('.pill.cur');
+    if (curPill) curPill.scrollIntoView({ inline: 'center', block: 'nearest' });
+    window.scrollTo(0, 0);
   }
 
   render();

@@ -3,34 +3,74 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mikrodenetleyici - 11-A Bilişim</title>
+<title>Mikrodenetleyici — 11-A Bilişim</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/mikro.css">
 </head>
 <body>
-<div id="l-app">
-  <div class="topbar-nav">
-    <a class="back-btn" href="11a.html">◀ 11-A Dersler</a>
-    <a class="back-btn" href="index.html">🏠 Ana Ekran</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="11a.html">
+      <span class="brand-mark" aria-hidden="true">🔌</span>
+      <span class="brand-text">
+        <span>Mikrodenetleyici</span>
+        <small>11-A Bilişim</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="11-A gezinme">
+      <a href="11a.html">11-A Ana Sayfa</a>
+      <a href="11a.html#dersler" class="active">Ders Notları</a>
+      <a href="soru-coz.html?course=mikro">Soru Çöz</a>
+      <a href="index.html">Sınıf Seçimi</a>
+    </nav>
+    <a class="header-back" href="11a.html">◀ 11-A</a>
   </div>
+</header>
+
+<main id="l-app">
   <div class="mod-tabs" role="tablist" aria-label="Konu Seçimi">
-    <button class="mod-btn active" id="tab-num" role="tab" aria-selected="true">
+    <button class="mod-btn active" id="tab-num" role="tab" aria-selected="true" type="button">
       <span>1. Sayı Sistemleri</span>
       <span class="mod-badge" id="badge-num">0 / 6</span>
     </button>
-    <button class="mod-btn" id="tab-logic" role="tab" aria-selected="false">
+    <button class="mod-btn" id="tab-logic" role="tab" aria-selected="false" type="button">
       <span>2. Lojik Kapılar</span>
-      <span class="mod-badge" id="badge-logic">0 / 8</span>
+      <span class="mod-badge" id="badge-logic">0 / 9</span>
     </button>
   </div>
-  <h1 id="main-title">Sayı Sistemleri</h1>
-  <p class="mut" id="main-sub" style="margin-top:0">2’lik, 10’luk ve 16’lık. Dokun, dene, öğren.</p>
-  <div id="steps"></div>
-  <div class="card" id="head"></div>
-  <div id="box"></div>
-  <div id="nav"></div>
-</div>
+
+  <section class="course-hero-card">
+    <div class="module-heading">
+      <div>
+        <h1 id="main-title">Sayı Sistemleri</h1>
+        <p class="mut" id="main-sub" style="margin:0">2’lik, 10’luk ve 16’lık. Dokun, dene, öğren.</p>
+      </div>
+      <a class="btn test-sec sm" href="soru-coz.html?course=mikro">✏️ Bu Dersin Soruları</a>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Modül İlerlemesi</span>
+        <span id="mod-progress-text">0 / 6 tamamlandı</span>
+      </div>
+      <div class="progress-track"><div class="progress-fill success" id="mod-progress-fill" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <nav id="steps" aria-label="Konu adımları"></nav>
+  <section class="card topic-head-card" id="head"></section>
+  <section id="box"></section>
+  <nav id="nav" aria-label="Adım gezinme"></nav>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="11-A mobil alt menü">
+  <a href="11a.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>11-A</span></a>
+  <a href="11a.html#dersler" class="active"><span class="nav-ico" aria-hidden="true">📘</span><span>Dersler</span></a>
+  <a href="soru-coz.html?course=mikro"><span class="nav-ico" aria-hidden="true">✏️</span><span>Soru Çöz</span></a>
+</nav>
+
+<script src="js/platform.js"></script>
+<script src="js/question-bank.js"></script>
 <script src="js/mikro.js"></script>
 </body>
 </html>

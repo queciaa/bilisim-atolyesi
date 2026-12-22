@@ -1,0 +1,97 @@
+<!DOCTYPE html>
+<html lang="tr">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Soru Çöz — Bilişim Atölyesi</title>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="css/common.css">
+</head>
+<body>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="11a.html">
+      <span class="brand-mark" aria-hidden="true">✏️</span>
+      <span class="brand-text">
+        <span>11-A Bilişim</span>
+        <small>Soru Çöz &amp; Test Merkezi</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="11-A gezinme">
+      <a href="11a.html">11-A Ana Sayfa</a>
+      <a href="11a.html#dersler">Ders Notları</a>
+      <a href="soru-coz.html" class="active" aria-current="page">Soru Çöz</a>
+      <a href="index.html">Sınıf Seçimi</a>
+    </nav>
+    <a class="header-back" href="11a.html">◀ 11-A</a>
+  </div>
+</header>
+
+<main class="page-shell narrow">
+  <section class="page-hero">
+    <span class="eyebrow" style="background:var(--test-soft);color:var(--test-ink)">Anında geri bildirim · İpucu · Yanlışları tekrar çöz</span>
+    <h1>Soru Çöz</h1>
+    <p>Konu bazlı sorular, alıştırmalar, konu testleri ve karışık sorularla öğrendiklerini pekiştir.</p>
+  </section>
+
+  <!-- Aktif soru çözme ekranı (seçim yapıldığında açılır) -->
+  <section id="active-quiz-section" hidden aria-live="polite">
+    <div class="card" style="display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;padding:12px 16px">
+      <div>
+        <div id="active-quiz-sub" class="mut" style="font-size:0.84rem;font-weight:700"></div>
+        <h2 id="active-quiz-title" style="margin:2px 0 0;font-size:1.15rem"></h2>
+      </div>
+      <div style="display:flex;gap:8px;flex-wrap:wrap">
+        <a id="active-quiz-note-link" class="btn sec sm" href="11a.html" hidden>📘 Konu Anlatımı</a>
+        <button id="close-quiz-btn" class="btn ghost sm" type="button">◀ Listeye Dön</button>
+      </div>
+    </div>
+    <div id="active-quiz-mount"></div>
+  </section>
+
+  <!-- Seçim ekranı -->
+  <section id="quiz-catalog-section">
+    <!-- Yanlış yapılan sorular kutusu (varsa gösterilir) -->
+    <div id="wrong-bank-banner" class="card card-test" hidden>
+      <div class="quiz-set-meta">
+        <div>
+          <span class="sec-tag test">Tekrar Fırsatı</span>
+          <h2 style="margin:4px 0">Yanlış Yaptığın Sorular (<span id="wrong-bank-count">0</span>)</h2>
+          <p class="mut" style="margin:0;font-size:0.92rem">Önceki denemelerde yanlış cevapladığın soruları tekrar çözerek kapatabilirsin.</p>
+        </div>
+        <button id="start-wrong-bank-btn" class="btn test sm" type="button">Yanlışları Çöz</button>
+      </div>
+    </div>
+
+    <!-- Mod sekmeleri -->
+    <div class="filter-tabs" role="tablist" aria-label="Soru kategorileri">
+      <button class="filter-tab active" role="tab" aria-selected="true" data-tab="konu" type="button">📚 Konu Bazlı</button>
+      <button class="filter-tab" role="tab" aria-selected="false" data-tab="alistirma" type="button">⚡ Alıştırmalar</button>
+      <button class="filter-tab" role="tab" aria-selected="false" data-tab="test" type="button">📝 Testler</button>
+      <button class="filter-tab" role="tab" aria-selected="false" data-tab="karisik" type="button">🎲 Karışık</button>
+    </div>
+
+    <!-- Ders filtresi -->
+    <div id="course-filter-bar" class="in-topic-tabs" aria-label="Ders filtresi">
+      <button class="in-topic-tab" data-course="all" type="button">Tümü</button>
+      <button class="in-topic-tab" data-course="mikro" type="button">🔌 Mikrodenetleyici</button>
+      <button class="in-topic-tab" data-course="mobil" type="button">📱 Mobil Uygulamalar</button>
+      <button class="in-topic-tab" data-course="grafik" type="button">🎨 Grafik ve Canlandırma</button>
+    </div>
+
+    <!-- İçerik alanı -->
+    <div id="catalog-content"></div>
+  </section>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="11-A mobil alt menü">
+  <a href="11a.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>11-A</span></a>
+  <a href="11a.html#dersler"><span class="nav-ico" aria-hidden="true">📘</span><span>Dersler</span></a>
+  <a href="soru-coz.html" class="active" aria-current="page"><span class="nav-ico" aria-hidden="true">✏️</span><span>Soru Çöz</span></a>
+</nav>
+
+<script src="js/platform.js"></script>
+<script src="js/question-bank.js"></script>
+<script src="js/soru-coz.js"></script>
+</body>
+</html>

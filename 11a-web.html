@@ -3,21 +3,47 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Web Tabanlı Uygulama Geliştirme</title>
+<title>Web Tabanlı Uygulama Geliştirme — Bilişim Atölyesi</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 </head>
 <body>
-<div class="portal-wrap top">
-  <div class="topbar-nav">
-    <a class="back-btn" href="11a.html">◀ 11-A Dersler</a>
-    <a class="back-btn" href="index.html">🏠 Ana Ekran</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="11a.html">
+      <span class="brand-mark" aria-hidden="true">💻</span>
+      <span class="brand-text">
+        <span>11-A Bilişim</span>
+        <small>Web Tabanlı Uygulama Geliştirme</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="11-A gezinme">
+      <a href="11a.html">11-A Ana Sayfa</a>
+      <a href="11a.html#dersler" class="active">Ders Notları</a>
+      <a href="soru-coz.html">Soru Çöz</a>
+      <a href="index.html">Sınıf Seçimi</a>
+    </nav>
+    <a class="header-back" href="11a.html">◀ 11-A</a>
   </div>
-  <div class="portal-hdr left">
-    <h1>🌐 Web Tabanlı Uygulama Geliştirme</h1>
-    <p>Bu ders için etkileşimli modül henüz eklenmedi. İçeriği buraya ekleyebilirsin.</p>
-  </div>
+</header>
+
+<main class="page-shell narrow">
+  <section class="card card-note">
+    <span class="tag soon">Yakında</span>
+    <h1 style="margin:10px 0 6px;font-size:clamp(1.5rem,4.5vw,2rem)">🌐 Web Tabanlı Uygulama Geliştirme</h1>
+    <p class="mut">Bu ders için etkileşimli modül henüz eklenmedi. İçeriği buraya ekleyebilirsin.</p>
+    <div style="margin-top:16px;display:flex;gap:10px;flex-wrap:wrap">
+      <a class="btn sm" href="11a.html">◀ 11-A Derslere Dön</a>
+      <a class="btn test-sec sm" href="soru-coz.html">Hazır Soruları Çöz</a>
+    </div>
+  </section>
   <!-- İçerik buraya: css/web.css ve js/web.js dosyalarını oluşturup bağlayabilirsin -->
-</div>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="11-A mobil alt menü">
+  <a href="11a.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>11-A</span></a>
+  <a href="11a.html#dersler" class="active"><span class="nav-ico" aria-hidden="true">📘</span><span>Dersler</span></a>
+  <a href="soru-coz.html"><span class="nav-ico" aria-hidden="true">✏️</span><span>Soru Çöz</span></a>
+</nav>
 </body>
 </html>

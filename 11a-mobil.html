@@ -3,27 +3,63 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Mobil Uygulamalar - 11-A Bilişim</title>
+<title>Mobil Uygulamalar — 11-A Bilişim</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 <link rel="stylesheet" href="css/grafik.css">
 </head>
 <body>
-<div id="l-app">
-  <div class="topbar-nav">
-    <a class="back-btn" href="11a.html">◀ 11-A Dersler</a>
-    <a class="back-btn" href="index.html">🏠 Ana Ekran</a>
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="11a.html">
+      <span class="brand-mark" aria-hidden="true">📱</span>
+      <span class="brand-text">
+        <span>Mobil Uygulamalar</span>
+        <small>11-A Bilişim · Flutter &amp; Dart</small>
+      </span>
+    </a>
+    <nav class="desktop-nav" aria-label="11-A gezinme">
+      <a href="11a.html">11-A Ana Sayfa</a>
+      <a href="11a.html#dersler" class="active">Ders Notları</a>
+      <a href="soru-coz.html?course=mobil">Soru Çöz</a>
+      <a href="index.html">Sınıf Seçimi</a>
+    </nav>
+    <a class="header-back" href="11a.html">◀ 11-A</a>
   </div>
-  <div class="module-heading">
-    <h1>Konu Anlatımı</h1>
-    <span class="mod-badge" id="badge-topic">0 / 6 konu tamamlandı</span>
-  </div>
-  <p class="mut" id="main-sub">Bir konu seç. Alt başlıkları incele, çalışmayı çöz ve uygulama görevini tamamla.</p>
-  <div id="steps"></div>
-  <div class="card" id="head"></div>
-  <div id="box"></div>
-  <div id="nav"></div>
-</div>
+</header>
+
+<main id="l-app">
+  <section class="course-hero-card">
+    <div class="module-heading">
+      <div>
+        <h1>Mobil Uygulamalar</h1>
+        <p class="mut" id="main-sub" style="margin:0">Bir konu seç. Alt başlıkları incele, çalışmayı çöz ve uygulama görevini tamamla.</p>
+      </div>
+      <span class="mod-badge" id="badge-topic">0 / 7 konu tamamlandı</span>
+    </div>
+    <div class="progress-wrap">
+      <div class="progress-meta">
+        <span>Ders İlerlemesi</span>
+        <a href="soru-coz.html?course=mobil" style="font-weight:700;text-decoration:none">✏️ Tüm Soruları Çöz →</a>
+      </div>
+      <div class="progress-track"><div class="progress-fill success" id="course-progress-fill" style="width:0%"></div></div>
+    </div>
+  </section>
+
+  <nav id="steps" aria-label="Konular"></nav>
+  <section class="card topic-head-card" id="head"></section>
+  <section id="box"></section>
+  <nav id="nav" aria-label="Konu gezinme"></nav>
+</main>
+
+<nav class="mobile-bottom-nav" aria-label="11-A mobil alt menü">
+  <a href="11a.html"><span class="nav-ico" aria-hidden="true">🏠</span><span>11-A</span></a>
+  <a href="11a.html#dersler" class="active"><span class="nav-ico" aria-hidden="true">📘</span><span>Dersler</span></a>
+  <a href="soru-coz.html?course=mobil"><span class="nav-ico" aria-hidden="true">✏️</span><span>Soru Çöz</span></a>
+</nav>
+
+<script src="js/platform.js"></script>
+<script src="js/question-bank.js"></script>
 <script src="js/mobil.js"></script>
 </body>
 </html>

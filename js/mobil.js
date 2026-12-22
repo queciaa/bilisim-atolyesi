@@ -1,50 +1,10 @@
 (function () {
   const $ = (selector, element = document) => element.querySelector(selector);
-  const make = (tag, className, html) => {
-    const element = document.createElement(tag);
-    if (className) element.className = className;
-    if (html != null) element.innerHTML = html;
-    return element;
-  };
-  const shuffle = values => [...values].sort(() => Math.random() - .5);
-
-  function quiz(box, questions, finish) {
-    let index = 0, firstTry = 0;
-    const show = () => {
-      box.innerHTML = '';
-      if (index >= questions.length) {
-        box.append(make('div', 'card', `<h4>Bilgi çalışması tamamlandı: ${firstTry} / ${questions.length}</h4><p class="mut">İlk denemede doğru yaptığın soru sayısı.</p>`));
-        finish();
-        return;
-      }
-      const [question, options, answer, explanation] = questions[index];
-      const card = make('div', 'card', `<p class="mut">Soru ${index + 1} / ${questions.length}</p><h4>${question}</h4>`);
-      let tried = false;
-      shuffle(options).forEach(option => {
-        const button = make('button', 'opt', option);
-        button.type = 'button';
-        button.onclick = () => {
-          if (option === answer) {
-            button.classList.add('ok');
-            if (!tried) firstTry++;
-            card.querySelectorAll('.opt').forEach(item => { item.disabled = true; });
-            card.append(make('p', 'l-msg', `Doğru. ${explanation}`));
-            const next = make('button', 'l-btn', index < questions.length - 1 ? 'Sonraki soru' : 'Çalışmayı bitir');
-            next.type = 'button';
-            next.onclick = () => { index++; show(); };
-            card.append(next);
-          } else {
-            tried = true;
-            button.classList.add('no');
-            button.disabled = true;
-          }
-        };
-        card.append(button);
-      });
-      box.append(card);
-    };
-    show();
-  }
+  const Store = window.BilisimStore;
+  const UI = window.BilisimUI;
+  const SETS = window.BILISIM_QUESTIONS.SETS;
+  const make = UI.make;
+  const shuffle = UI.shuffle;
 
   function matchingGame(box, rounds, finish) {
     let roundIndex = 0;
@@ -64,13 +24,13 @@
       game.innerHTML = `
         <div class="match-stats">
           <span class="match-badge">Tur: ${roundIndex + 1} / ${rounds.length}</span>
-          <span class="match-badge">Puan: ${score}</span>
+          <span class="match-badge" data-score>Puan: ${score}</span>
         </div>
         <div class="match-board">
           <div><div class="match-title">Kod / Bileşen</div><div class="match-list" data-terms></div></div>
           <div><div class="match-title">Görevi / Açıklaması</div><div class="match-list" data-defs></div></div>
         </div>
-        <div class="match-feedback">Bir kavram ve karşılığı olan açıklamayı seç.</div>
+        <div class="match-feedback" role="status" aria-live="polite">Bir kavram ve karşılığı olan açıklamayı seç.</div>
       `;
 
       const terms = game.querySelector('[data-terms]');
@@ -120,14 +80,14 @@
           selectedDef.disabled = true;
           score += 10;
           matchedCount++;
-          game.querySelector('.match-stats').lastElementChild.textContent = `Puan: ${score}`;
+          game.querySelector('[data-score]').textContent = `Puan: ${score}`;
           feedback.textContent = 'Doğru eşleştirme! (+10 puan)';
           feedback.className = 'match-feedback match-success';
           selectedTerm = null;
           selectedDef = null;
 
           if (matchedCount === round.length) {
-            const next = make('button', 'l-btn', roundIndex < rounds.length - 1 ? 'Sonraki tur ➔' : 'Çalışmayı tamamla');
+            const next = make('button', 'l-btn full', roundIndex < rounds.length - 1 ? 'Sonraki tur →' : 'Çalışmayı tamamla');
             next.type = 'button';
             next.onclick = () => {
               if (roundIndex < rounds.length - 1) {
@@ -135,7 +95,12 @@
                 showRound();
               } else {
                 box.innerHTML = '';
-                box.append(make('div', 'card', `<h4>Tebrikler! Tüm kavramları eşleştirdin.</h4><p class="mut">Toplam puan: ${score} / 150</p>`));
+                const doneCard = make('div', 'card card-try', `<span class="sec-tag try">Tamamlandı</span><h4>Tebrikler! Tüm kavramları eşleştirdin.</h4><p class="mut">Toplam puan: ${score} / 150</p>`);
+                const retry = make('button', 'l-btn sec', 'Tekrar Oyna');
+                retry.type = 'button';
+                retry.onclick = () => { roundIndex = 0; score = 0; showRound(); };
+                doneCard.append(retry);
+                box.append(doneCard);
                 finish();
               }
             };
@@ -147,7 +112,7 @@
           termButton.classList.add('wrong');
           defButton.classList.add('wrong');
           score = Math.max(0, score - 2);
-          game.querySelector('.match-stats').lastElementChild.textContent = `Puan: ${score}`;
+          game.querySelector('[data-score]').textContent = `Puan: ${score}`;
           feedback.textContent = 'Yanlış eşleştirme, tekrar dene! (-2 puan)';
           feedback.className = 'match-feedback match-error';
           selectedTerm = null;
@@ -175,10 +140,7 @@
         <p><b>Flutter</b>, arayüz ve uygulama geliştirme için kullanılan bir araç takımıdır. Flutter uygulamalarında çoğunlukla <b>Dart</b> programlama dili kullanılır.</p>
         <p>Ekranda gördüğün yazı, düğme ve düzenler birer <b>widget</b> ile oluşturulur. Widget'ları bir araya getirerek uygulamanın arayüzünü kurarsın.</p>`,
       quizTitle: 'Çalışma: Temel kavramları eşleştir',
-      questions: [
-        ['Mobil uygulama ne için kullanılır?', ['Telefon veya tablette belirli bir işi yapmak için', 'Yalnızca bilgisayar dosyalarını saklamak için', 'İnternet bağlantısını kapatmak için'], 'Telefon veya tablette belirli bir işi yapmak için', 'Mobil uygulama telefon veya tablette çalışan yazılımdır.'],
-        ['Flutter uygulamalarında yaygın olarak hangi programlama dili kullanılır?', ['Dart', 'HTML', 'SQL'], 'Dart', 'Flutter geliştirmede Dart dili kullanılır.']
-      ],
+      setKey: 'mobil_0',
       activity: 'Uygulama: Bir mobil uygulama fikri oluştur',
       tasks: [
         'Her gün kullandığım üç mobil uygulamayı ve ne işe yaradıklarını yazdım.',
@@ -237,10 +199,7 @@
         <p>VS Code’da tek bir dosya yerine projenin <b>ana klasörünü</b> aç. Uygulamanın başlangıç kodu çoğunlukla <code>lib/main.dart</code> dosyasındadır. <code>pubspec.yaml</code> proje ayarları ve paketlerle ilgili bilgiler içerir.</p>
         <p>Uygulamayı görmek için bir Android emülatörü veya bağlı cihaz seçip Run/Debug komutunu kullan. <b>Hot reload</b>, uygulamayı tamamen başlatmadan kod değişikliklerini hızlıca ekranda görmeyi sağlar.</p>`,
       quizTitle: 'Çalışma: Proje ve dosyaları tanı',
-      questions: [
-        ['VS Code’da Flutter projesini açarken ne seçmelisin?', ['Projenin ana klasörünü', 'Yalnızca main.dart dosyasını', 'Bir ekran görüntüsünü'], 'Projenin ana klasörünü', 'Proje klasörü kaynak kodu ve ayar dosyalarını birlikte içerir.'],
-        ['Uygulamanın başlangıç kodu çoğunlukla hangi dosyadadır?', ['lib/main.dart', 'README.png', 'pubspec.jpg'], 'lib/main.dart', 'main.dart uygulamanın başlangıç kodunu içerir.']
-      ],
+      setKey: 'mobil_2',
       activity: 'Uygulama: İlk Flutter projesini hazırla',
       tasks: [
         'VS Code’da ilk_uygulama adında bir Flutter Application projesi oluşturdum.',
@@ -266,11 +225,7 @@ bool tamamlandi = false;</code></pre>
         <pre><code>final ders = 'Mobil Uygulamalar';
 print('Ders: $ders');</code></pre>`,
       quizTitle: 'Çalışma: Veri türünü seç',
-      questions: [
-        ['Bir öğrencinin adını saklamak için hangi tür uygundur?', ['String', 'bool', 'double'], 'String', 'Ad metin olduğu için String türü kullanılır.'],
-        ['true veya false değerlerini hangi tür saklar?', ['bool', 'int', 'String'], 'bool', 'bool doğru/yanlış değerlerini tutar.'],
-        ['Bir değişkenin değerini konsola yazdırmak için hangi komut kullanılır?', ['print()', 'Row()', 'Scaffold()'], 'print()', 'print() değeri konsola yazdırır.']
-      ],
+      setKey: 'mobil_3',
       activity: 'Uygulama: Kendi değişkenlerini yaz',
       tasks: [
         'main.dart içine adım için String türünde bir değişken yazdım.',
@@ -298,10 +253,7 @@ print('Ders: $ders');</code></pre>`,
   body: Center(child: Text('Uygulamam')),
 )</code></pre>`,
       quizTitle: 'Çalışma: Widget görevlerini bul',
-      questions: [
-        ['Çocuk widget’larını dikey sıralamak için hangisi kullanılır?', ['Column', 'Row', 'Icon'], 'Column', 'Column dikey, Row yatay yerleşim sağlar.'],
-        ['Uygulama ekranının standart gövde ve AppBar alanını hangi widget sağlar?', ['Scaffold', 'String', 'print()'], 'Scaffold', 'Scaffold standart Material ekran iskeletidir.']
-      ],
+      setKey: 'mobil_4',
       activity: 'Uygulama: Karşılama ekranı oluştur',
       tasks: [
         'Ekranı Scaffold ve AppBar ile oluşturdum.',
@@ -325,10 +277,7 @@ print('Ders: $ders');</code></pre>`,
 }</code></pre>
         <p>Burada butona her basıldığında sayaç bir artar ve yeni değer ekranda gösterilir.</p>`,
       quizTitle: 'Çalışma: Etkileşim ve durumu anla',
-      questions: [
-        ['Butona basılınca çalışacak kod hangi özelliğe yazılır?', ['onPressed', 'mainAxisSize', 'fontSize'], 'onPressed', 'onPressed kullanıcı tıklamasına yanıt verir.'],
-        ['Değişen bir değerden sonra ekranın yenilenmesini hangi çağrı sağlar?', ['setState()', 'print()', 'Padding()'], 'setState()', 'setState() durum değişikliğini arayüze yansıtır.']
-      ],
+      setKey: 'mobil_5',
       activity: 'Uygulama: Basit sayaç ekle',
       tasks: [
         'Başlangıç değeri 0 olan bir sayaç değişkeni oluşturdum.',
@@ -348,10 +297,8 @@ print('Ders: $ders');</code></pre>`,
         <p>Bir başlık, ders adı için metin alanı, ekleme düğmesi ve eklenen dersleri gösterecek bir liste tasarla. Düğmeye basılınca ders listeye eklensin. Basit ve anlaşılır bir ekran düzeni kullan.</p>
         <p>Proje dosyalarını tek bir klasörde tut ve son halini öğretmeninin istediği şekilde teslim et.</p>`,
       quizTitle: 'Çalışma: Test ve proje kararları',
-      questions: [
-        ['Uygulama farklı ekran boyutlarında taşarsa ne yapmalısın?', ['Arayüzü emülatör veya cihazda kontrol edip düzenlemelisin', 'Hata mesajlarını görmezden gelmelisin', 'Uygulamayı kaydetmeden kapatmalısın'], 'Arayüzü emülatör veya cihazda kontrol edip düzenlemelisin', 'Farklı ekranlarda test etmek taşma ve okunabilirlik sorunlarını gösterir.'],
-        ['Bir hata mesajı aldığında en uygun ilk adım hangisidir?', ['Mesajdaki dosya ve satırı incelemek', 'Bütün proje dosyalarını silmek', 'Dosya uzantılarını rastgele değiştirmek'], 'Mesajdaki dosya ve satırı incelemek', 'Hata mesajı sorunun bulunduğu yeri anlamaya yardımcı olur.']
-      ],
+      setKey: 'mobil_6',
+      isTestTopic: true,
       activity: 'Uygulama: Ders takip mini projesini tamamla',
       tasks: [
         'Uygulama ekranına anlaşılır bir başlık ekledim.',
@@ -362,26 +309,44 @@ print('Ders: $ders');</code></pre>`,
     }
   ];
 
-  const doneTopics = new Set();
-  const doneQuizzes = new Set();
-  const completedTasks = new Map(topics.map((_, index) => [index, new Set()]));
-  let current = 0;
+  const doneTopics = Store.getCompletedTopics('mobil');
+  const doneQuizzes = Store.getMobilQuizzes();
+  const completedTasks = new Map(topics.map((_, index) => [index, Store.getMobilTasks(index)]));
+
+  const urlParams = new URLSearchParams(window.location.search);
+  let current = parseInt(urlParams.get('topic'), 10);
+  if (Number.isNaN(current) || current < 0 || current >= topics.length) current = 0;
 
   function updateProgress() {
+    const pct = Math.round((doneTopics.size / topics.length) * 100);
     $('#badge-topic').textContent = `${doneTopics.size} / ${topics.length} konu tamamlandı`;
+    const fill = $('#course-progress-fill');
+    if (fill) fill.style.width = `${pct}%`;
+
     const nav = $('#nav');
     const previous = nav.querySelector('[data-prev]');
     const next = nav.querySelector('[data-next]');
     const status = nav.querySelector('[data-status]');
     if (previous) previous.disabled = current === 0;
-    if (next) next.disabled = !doneTopics.has(current) || current === topics.length - 1;
-    if (status) status.textContent = doneTopics.has(current) ? 'Çalışma ve uygulama tamam ✓' : `Tamamlanan konular: ${doneTopics.size} / ${topics.length}`;
+    if (next) next.disabled = current === topics.length - 1;
+    if (status) {
+      status.textContent = doneTopics.has(current)
+        ? 'Bu konu tamamlandı ✓'
+        : `Konu ${current + 1} / ${topics.length} · Tamamlanan: ${doneTopics.size}`;
+      status.classList.toggle('done', doneTopics.has(current));
+    }
+    const statusPill = $('#head .topic-status-pill');
+    if (statusPill) {
+      statusPill.textContent = doneTopics.has(current) ? 'Tamamlandı ✓' : 'Devam ediyor';
+      statusPill.classList.toggle('done', doneTopics.has(current));
+    }
     renderTopics();
   }
 
   function finishTopicPart(topicIndex) {
     if (doneQuizzes.has(topicIndex) && completedTasks.get(topicIndex).size === topics[topicIndex].tasks.length) {
       doneTopics.add(topicIndex);
+      Store.markTopicDone('mobil', topicIndex);
     }
     updateProgress();
   }
@@ -390,7 +355,7 @@ print('Ders: $ders');</code></pre>`,
     const steps = $('#steps');
     steps.innerHTML = '';
     topics.forEach((topic, index) => {
-      const button = make('button', 'pill' + (index === current ? ' cur' : '') + (doneTopics.has(index) ? ' ok' : ''), topic.t);
+      const button = make('button', 'pill' + (index === current ? ' cur' : '') + (doneTopics.has(index) ? ' ok' : ''), `${index + 1}. ${topic.t}`);
       button.type = 'button';
       button.setAttribute('aria-current', index === current ? 'step' : 'false');
       button.onclick = () => { current = index; render(); };
@@ -401,15 +366,15 @@ print('Ders: $ders');</code></pre>`,
   function navigation() {
     const nav = $('#nav');
     nav.innerHTML = '';
-    const previous = make('button', 'l-btn sec', '◀ Önceki konu');
-    const status = make('span', 'mut', doneTopics.has(current) ? 'Çalışma ve uygulama tamam ✓' : `Tamamlanan konular: ${doneTopics.size} / ${topics.length}`);
-    const next = make('button', 'l-btn', current === topics.length - 1 ? 'Son konu' : 'Sonraki konu ▶');
+    const previous = make('button', 'l-btn sec', '◀ Önceki');
+    const status = make('span', 'nav-status' + (doneTopics.has(current) ? ' done' : ''), doneTopics.has(current) ? 'Bu konu tamamlandı ✓' : `Konu ${current + 1} / ${topics.length} · Tamamlanan: ${doneTopics.size}`);
+    const next = make('button', 'l-btn' + (doneTopics.has(current) ? '' : ' sec'), current === topics.length - 1 ? 'Son konu' : 'Sonraki ▶');
     previous.type = next.type = 'button';
     previous.dataset.prev = '';
     next.dataset.next = '';
     status.dataset.status = '';
     previous.disabled = current === 0;
-    next.disabled = !doneTopics.has(current) || current === topics.length - 1;
+    next.disabled = current === topics.length - 1;
     previous.onclick = () => { current--; render(); };
     next.onclick = () => { current++; render(); };
     nav.append(previous, status, next);
@@ -418,30 +383,71 @@ print('Ders: $ders');</code></pre>`,
   function render() {
     const topicIndex = current;
     const topic = topics[topicIndex];
-    $('#head').innerHTML = `<h2>${topic.h}</h2><p class="mut" style="margin:0">${topic.p}</p>`;
+    const isDone = doneTopics.has(topicIndex);
+
+    $('#head').innerHTML = `
+      <div class="topic-head-meta">
+        <span>Konu ${topicIndex + 1} / ${topics.length} · ${topic.t}</span>
+        <span class="topic-status-pill ${isDone ? 'done' : ''}">${isDone ? 'Tamamlandı ✓' : 'Devam ediyor'}</span>
+      </div>
+      <h2>${topic.h}</h2>
+      <p class="mut" style="margin:0">${topic.p}</p>
+    `;
+
     const box = $('#box');
     box.innerHTML = '';
-    box.append(make('div', 'card section-card', topic.content));
-    box.append(make('h3', 'exercise-heading', topic.quizTitle));
+
+    // Konu içi hızlı geçiş sekmeleri
+    const quickTabs = make('div', 'in-topic-tabs');
+    quickTabs.innerHTML = `
+      <a class="in-topic-tab" href="#sec-anlatim">📘 Konu Anlatımı</a>
+      <a class="in-topic-tab ex" href="#sec-alistirma">✏️ ${topic.matchingPairs ? 'Eşleştirme' : 'Alıştırma'}</a>
+      <a class="in-topic-tab" href="#sec-uygulama">✅ Birlikte Deneyelim</a>
+    `;
+    box.append(quickTabs);
+
+    // 1. Konu Anlatımı ve Örnekler
+    const lessonCard = make('div', 'card card-note section-card', `<span class="sec-tag note">1. Konu Anlatımı &amp; Örnekler</span>${topic.content}`);
+    lessonCard.id = 'sec-anlatim';
+    UI.wrapTables(lessonCard);
+    box.append(lessonCard);
+
+    // 2. Alıştırmalar (Quiz veya Eşleştirme)
+    const quizHeading = make('h3', 'exercise-heading', topic.quizTitle);
+    quizHeading.id = 'sec-alistirma';
+    box.append(quizHeading);
+
     const quizBox = make('div');
     box.append(quizBox);
+
     const startQuiz = () => {
       quizBox.innerHTML = '';
       if (topic.matchingPairs) {
         matchingGame(quizBox, topic.matchingPairs, () => {
           doneQuizzes.add(topicIndex);
+          Store.markMobilQuizDone(topicIndex);
           finishTopicPart(topicIndex);
         });
       } else {
-        quiz(quizBox, topic.questions, () => {
-          doneQuizzes.add(topicIndex);
-          finishTopicPart(topicIndex);
+        const set = SETS[topic.setKey];
+        UI.createQuiz(quizBox, {
+          quizId: set.id,
+          questions: set.questions,
+          mode: topic.isTestTopic ? 'test' : 'exercise',
+          topicHint: set.topicHint,
+          finishLabel: 'Çalışmayı Bitir',
+          onFinish: () => {
+            doneQuizzes.add(topicIndex);
+            Store.markMobilQuizDone(topicIndex);
+            finishTopicPart(topicIndex);
+          }
         });
       }
     };
+
     if (doneQuizzes.has(topicIndex)) {
-      const completed = make('div', 'card', '<h4>Bilgi çalışması tamamlandı ✓</h4>');
-      const retry = make('button', 'l-btn sec', 'Soruları tekrar çöz');
+      const completed = make('div', 'card card-try', '<span class="sec-tag try">Tamamlandı</span><h4>Bilgi çalışması tamamlandı ✓</h4><p class="mut">İstersen soruları yeniden çözüp tekrar edebilirsin.</p>');
+      const retry = make('button', 'l-btn sec', 'Soruları Tekrar Çöz');
       retry.type = 'button';
       retry.onclick = startQuiz;
       completed.append(retry);
@@ -450,21 +456,29 @@ print('Ders: $ders');</code></pre>`,
       startQuiz();
     }
 
-    box.append(make('h3', 'exercise-heading', topic.activity));
-    const card = make('div', 'card', '<p>Görevleri bilgisayarında veya çalışma defterinde uygula. Tamamladıkça kutucukları işaretle.</p>');
+    // 3. Uygulama / Birlikte Deneyelim
+    const actHeading = make('h3', 'exercise-heading', topic.activity);
+    actHeading.id = 'sec-uygulama';
+    box.append(actHeading);
+
+    const card = make('div', 'card card-try', '<span class="sec-tag try">Birlikte Deneyelim · Uygulama</span><p>Görevleri bilgisayarında veya çalışma defterinde uygula. Tamamladıkça kutucukları işaretle.</p>');
     const list = make('div', 'checklist');
     const tasks = completedTasks.get(topicIndex);
     const message = make('p', 'l-msg', `${tasks.size} / ${topic.tasks.length} görev tamamlandı.`);
+
     topic.tasks.forEach((task, index) => {
-      const label = make('label');
+      const label = make('label', tasks.has(index) ? 'is-checked' : '');
       const input = document.createElement('input');
       input.type = 'checkbox';
       input.checked = tasks.has(index);
-      input.disabled = doneTopics.has(topicIndex);
       input.onchange = () => {
         if (input.checked) tasks.add(index);
         else tasks.delete(index);
-        message.textContent = tasks.size === topic.tasks.length ? 'Uygulama görevleri tamamlandı.' : `${tasks.size} / ${topic.tasks.length} görev tamamlandı.`;
+        label.classList.toggle('is-checked', input.checked);
+        Store.setMobilTasks(topicIndex, tasks);
+        message.textContent = tasks.size === topic.tasks.length
+          ? '✓ Uygulama görevleri tamamlandı.'
+          : `${tasks.size} / ${topic.tasks.length} görev tamamlandı.`;
         finishTopicPart(topicIndex);
       };
       label.append(input, document.createTextNode(task));
@@ -472,12 +486,13 @@ print('Ders: $ders');</code></pre>`,
     });
     card.append(list, message);
     box.append(card);
-    if (doneTopics.has(topicIndex)) message.textContent = 'Uygulama görevleri tamamlandı.';
+    if (tasks.size === topic.tasks.length) message.textContent = '✓ Uygulama görevleri tamamlandı.';
 
     navigation();
     updateProgress();
-    $('.pill.cur').scrollIntoView({ inline: 'center', block: 'nearest' });
-    scrollTo(0, 0);
+    const curPill = $('.pill.cur');
+    if (curPill) curPill.scrollIntoView({ inline: 'center', block: 'nearest' });
+    window.scrollTo(0, 0);
   }
 
   render();

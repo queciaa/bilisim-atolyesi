@@ -5,7 +5,8 @@
   const $ = (s, e = document) => e.querySelector(s);
   const el = (t, c, h) => { const e = document.createElement(t); if (c) e.className = c; if (h != null) e.innerHTML = h; return e; };
   const sh = a => a.map(x => [Math.random(), x]).sort((a, b) => a[0] - b[0]).map(x => x[1]);
-  let voiceOn = false, last = '', cur = {}, stars = {};
+  const Store = window.BilisimStore;
+  let voiceOn = false, last = '', cur = {}, stars = Store ? Store.getAtolyeStars() : {};
 
   function goPortal() { window.speechSynthesis && speechSynthesis.cancel(); location.href = PORTAL_URL; }
   function say(t) {
@@ -48,7 +49,11 @@
     });
   }
   function win(txt = 'Harika! Aferin!') {
-    beep(1); stars[G[cur.i].id + cur.l] = 1; confetti();
+    beep(1);
+    const starKey = G[cur.i].id + cur.l;
+    stars[starKey] = 1;
+    if (Store) Store.saveAtolyeStar(starKey);
+    confetti();
     const o = el('div', 'over'), b = el('div', 'paper pop', `<div class="big">🎉</div><h2>${txt}</h2>${board()}`), row = el('div', 'row');
     if (cur.l < G[cur.i].lv) { const n = el('button', 'btn', 'Sonraki seviye ▶'); n.onclick = () => open(cur.i, cur.l + 1); row.append(n); }
     const r = el('button', 'btn alt', '🔁 Tekrar'); r.onclick = () => open(cur.i, cur.l);
@@ -184,36 +189,70 @@
 
   /* 3 KABLO */
   function cable(l, st) {
-    const P = [{ k: 'Ekran', e: '🖥️', t: 'HDMI', c: '#ff5d8f' }, { k: 'Fare', e: '🖱️', t: 'USB', c: '#2ec4ff' }, { k: 'Kulaklık', e: '🎧', t: 'Ses', c: '#3ddc84' }, { k: 'İnternet', e: '🌐', t: 'Ağ', c: '#ff8a3d' }, { k: 'Elektrik', e: '🔌', t: 'Güç', c: '#ffd23f' }, { k: 'Mikrofon', e: '🎤', t: 'Mic', c: '#8b5cf6' }],
-      n = [2, 3, 4, 5, 6][l - 1], ps = sh(P).slice(0, n); let ports = sh(ps.map(p => ({ ...p }))), left = n;
+    const P = [{ k: 'Ekran', e: '🖥️', t: 'HDMI', c: '#D64F7B' }, { k: 'Fare', e: '🖱️', t: 'USB', c: '#126477' }, { k: 'Kulaklık', e: '🎧', t: 'Ses', c: '#478B70' }, { k: 'İnternet', e: '🌐', t: 'Ağ', c: '#E6A23C' }, { k: 'Elektrik', e: '🔌', t: 'Güç', c: '#C78A1E' }, { k: 'Mikrofon', e: '🎤', t: 'Mic', c: '#8066AD' }],
+      n = [2, 3, 4, 5, 6][l - 1], ps = sh(P).slice(0, n); let ports = sh(ps.map(p => ({ ...p }))), left = n, picked = null;
     const bd = el('div', 'cb paper'), svg = document.createElementNS('http://www.w3.org/2000/svg', 'svg'), L = el('div', 'col'), R = el('div', 'col'); bd.append(svg, L, R);
-    const P2 = (a, b) => `M${a[0]} ${a[1]}C${a[0] + 90} ${a[1]},${b[0] - 90} ${b[1]},${b[0]} ${b[1]}`, pt = (e, side) => { const r = e.getBoundingClientRect(), b = bd.getBoundingClientRect(); return [(side ? r.left : r.right) - b.left, r.top + r.height / 2 - b.top]; };
-    ports.forEach(p => { const d = el('div', 'port', p.t); d.dataset.k = p.k; if (l == 1) d.style.borderColor = p.c, d.style.background = p.c + '55'; R.append(d); });
+    const P2 = (a, b) => `M${a[0]} ${a[1]}C${a[0] + 55} ${a[1]},${b[0] - 55} ${b[1]},${b[0]} ${b[1]}`, pt = (e, side) => { const r = e.getBoundingClientRect(), b = bd.getBoundingClientRect(); return [(side ? r.left : r.right) - b.left, r.top + r.height / 2 - b.top]; };
+    function connect(d, p, po, existingPath) {
+      if (po && po.dataset.k == p.k && !po.dataset.used) {
+        po.dataset.used = 1; pass(1);
+        const path = existingPath || document.createElementNS(svg.namespaceURI, 'path');
+        if (!existingPath) {
+          path.setAttribute('fill', 'none'); path.setAttribute('stroke', p.c); path.setAttribute('stroke-width', 8); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
+        }
+        path.setAttribute('d', P2(pt(d), pt(po, 1)));
+        d.classList.remove('sel'); d.classList.add('done'); po.style.background = p.c; po.style.color = '#fff';
+        picked = null;
+        if (--left == 0) setTimeout(() => win('Tüm kabloları taktın!'), 500); else say('Doğru!');
+        return true;
+      }
+      if (existingPath) existingPath.remove();
+      bad(d); pass(0);
+      return false;
+    }
+    ports.forEach(p => {
+      const d = el('div', 'port', p.t); d.dataset.k = p.k; if (l == 1) d.style.borderColor = p.c, d.style.background = p.c + '26';
+      d.onclick = () => { if (picked) connect(picked.d, picked.p, d, null); };
+      R.append(d);
+    });
     ps.forEach(p => {
-      const d = el('div', 'dev', `<span class="e">${p.e}</span>${p.k}`); if (l == 1) d.style.borderColor = p.c, d.style.background = p.c + '55'; L.append(d);
+      const d = el('div', 'dev', `<span class="e">${p.e}</span>${p.k}`); if (l == 1) d.style.borderColor = p.c, d.style.background = p.c + '26'; L.append(d);
       d.addEventListener('pointerdown', e => {
         if (d.classList.contains('done')) return; e.preventDefault();
-        const path = document.createElementNS(svg.namespaceURI, 'path'); path.setAttribute('fill', 'none'); path.setAttribute('stroke', p.c); path.setAttribute('stroke-width', 10); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
-        const a = pt(d), mv = ev => { const b = bd.getBoundingClientRect(); path.setAttribute('d', P2(a, [ev.clientX - b.left, ev.clientY - b.top])); }; mv(e);
+        const startX = e.clientX, startY = e.clientY;
+        let moved = false;
+        const path = document.createElementNS(svg.namespaceURI, 'path'); path.setAttribute('fill', 'none'); path.setAttribute('stroke', p.c); path.setAttribute('stroke-width', 8); path.setAttribute('stroke-linecap', 'round'); svg.append(path);
+        const a = pt(d), mv = ev => {
+          if (Math.hypot(ev.clientX - startX, ev.clientY - startY) > 8) moved = true;
+          const b = bd.getBoundingClientRect(); path.setAttribute('d', P2(a, [ev.clientX - b.left, ev.clientY - b.top]));
+        };
         const up = ev => {
           removeEventListener('pointermove', mv); removeEventListener('pointerup', up);
+          if (!moved) {
+            path.remove();
+            L.querySelectorAll('.dev').forEach(x => x.classList.remove('sel'));
+            d.classList.add('sel');
+            picked = { d, p };
+            return;
+          }
           const t = document.elementFromPoint(ev.clientX, ev.clientY), po = t && t.closest('.port');
-          if (po && po.dataset.k == p.k && !po.dataset.used) {
-            po.dataset.used = 1; pass(1); path.setAttribute('d', P2(a, pt(po, 1))); d.classList.add('done'); po.style.background = p.c;
-            if (--left == 0) setTimeout(() => win('Tüm kabloları taktın!'), 500); else say('Doğru!');
-          } else { path.remove(); bad(d); pass(0); }
+          connect(d, p, po, path);
         };
         addEventListener('pointermove', mv); addEventListener('pointerup', up);
       });
     });
-    st.append(bd); tell('Aygıttan başla. Kabloyu sürükle, doğru girişe bırak.');
+    st.append(bd); tell('Aygıttan başla. Kabloyu sürükle veya aygıta dokunup doğru girişi seç.');
   }
 
   /* 4 HAFIZA */
   function mem(l, st) {
     const n = [3, 6, 8, 10, 12][l - 1], it = sh(K).slice(0, n); let cs = [];
     it.forEach(k => { cs.push({ k, t: k }); cs.push({ k, t: l >= 3 ? N[k] : k, w: l >= 3 }); }); cs = sh(cs); let open = [], lock = 0, left = n;
-    const g = el('div', 'mg'); g.style.gridTemplateColumns = `repeat(${[3, 4, 4, 5, 6][l - 1]},auto)`; g.style.setProperty('--cw', `min(${[17, 17, 17, 14, 12][l - 1]}vw,${[150, 150, 130, 110, 100][l - 1]}px)`);
+    const isNarrow = window.innerWidth < 520;
+    const cols = isNarrow ? [3, 4, 4, 4, 4][l - 1] : [3, 4, 4, 5, 6][l - 1];
+    const g = el('div', 'mg');
+    g.style.gridTemplateColumns = `repeat(${cols}, auto)`;
+    g.style.setProperty('--cw', isNarrow ? `min(${cols === 3 ? 26 : 20}vw, 96px)` : `min(${[16, 15, 15, 13, 11][l - 1]}vw, ${[140, 136, 124, 108, 96][l - 1]}px)`);
     cs.forEach(c => {
       const d = el('div', 'card-m', `<div class="fr">❓</div><div class="bk${c.w ? ' w' : ''}">${c.t}</div>`);
       d.onclick = () => {
@@ -570,16 +609,16 @@
   }
 
   const G = [
-    { id: 'px', n: 'Piksel Boyama', e: '🎨', c: '#ff9bb8', d: 'Resmi renklerle tamamla', run: pixel },
-    { id: 'gz', n: 'Gizli Resmi Bul', e: '🔍', c: '#9fe3ff', d: 'Karışıklıkta doğru aygıtı yakala', run: hidden },
-    { id: 'kb', n: 'Kablo Eşleştirme', e: '🔌', c: '#ffe27a', d: 'Kabloyu doğru girişe sürükle', run: cable },
-    { id: 'hf', n: 'Hafıza Kartları', e: '🃏', c: '#b9f3cf', d: 'Aynı kartları bul', run: mem },
-    { id: 'tm', n: 'Bilgisayar Tamircisi', e: '🔧', c: '#ffc59a', d: 'Bozuk bilgisayarı onar', run: fix },
-    { id: 'kc', n: 'Mini Kaçış Odası', e: '🗝️', c: '#d3c2ff', d: 'Bulmacaları çöz, odadan kaç', run: escape },
-    { id: 'gv', n: 'Güvenli mi, Tehlikeli mi?', e: '🛡️', c: '#c9f7da', d: 'Kartı kalkana veya çöpe at', run: safe },
-    { id: 'rb', n: 'Robotu Bataryaya Ulaştır', e: '🤖', c: '#bfe4ff', d: 'Yön komutlarını sırala', run: robot },
-    { id: 'dy', n: 'Dosyaları Düzenle', e: '🗂️', c: '#ffe0b3', d: 'Dosyayı doğru klasöre at', run: files },
-    { id: 'hd', n: 'Bilgisayarın Parçalarını Tanı', e: '🧠', c: '#ffe27a', d: 'Donanımları sınıflandır, işlevlerini öğren', run: hardware }
+    { id: 'px', n: 'Piksel Boyama', e: '🎨', c: '#FFFFFF', d: 'Resmi renklerle tamamla', run: pixel },
+    { id: 'gz', n: 'Gizli Resmi Bul', e: '🔍', c: '#E5F2F4', d: 'Karışıklıkta doğru aygıtı yakala', run: hidden },
+    { id: 'kb', n: 'Kablo Eşleştirme', e: '🔌', c: '#FDF5E6', d: 'Kabloyu doğru girişe sürükle', run: cable },
+    { id: 'hf', n: 'Hafıza Kartları', e: '🃏', c: '#E8F4EE', d: 'Aynı kartları bul', run: mem },
+    { id: 'tm', n: 'Bilgisayar Tamircisi', e: '🔧', c: '#FCEFE6', d: 'Bozuk bilgisayarı onar', run: fix },
+    { id: 'kc', n: 'Mini Kaçış Odası', e: '🗝️', c: '#F1EDF8', d: 'Bulmacaları çöz, odadan kaç', run: escape },
+    { id: 'gv', n: 'Güvenli mi, Tehlikeli mi?', e: '🛡️', c: '#E8F4EE', d: 'Kartı kalkana veya çöpe at', run: safe },
+    { id: 'rb', n: 'Robotu Bataryaya Ulaştır', e: '🤖', c: '#E5F2F4', d: 'Yön komutlarını sırala', run: robot },
+    { id: 'dy', n: 'Dosyaları Düzenle', e: '🗂️', c: '#FDF5E6', d: 'Dosyayı doğru klasöre at', run: files },
+    { id: 'hd', n: 'Bilgisayarın Parçalarını Tanı', e: '🧠', c: '#F1EDF8', d: 'Donanımları sınıflandır, işlevlerini öğren', run: hardware }
   ];
   G.forEach(g => g.lv = g.id == 'px' ? 10 : 5);
   home();

@@ -3,25 +3,80 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Bilişim Eğitim Portalı</title>
+<title>Bilişim Atölyesi — Sınıf Seçimi</title>
 <link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:wght@400;700&display=swap" rel="stylesheet">
 <link rel="stylesheet" href="css/common.css">
 </head>
-<body>
-<div class="portal-wrap">
-  <div class="portal-hdr">
+<body class="no-bottom-nav">
+<header class="site-header">
+  <div class="site-header-inner">
+    <a class="brand-link" href="index.html" aria-label="Bilişim Atölyesi">
+      <span class="brand-mark" aria-hidden="true">💻</span>
+      <span class="brand-text">
+        <span>Bilişim Atölyesi</span>
+        <small>Eğitim Portalı</small>
+      </span>
+    </a>
+    <span class="tag pri">Giriş Gerektirmez</span>
+  </div>
+</header>
+
+<main class="landing-shell">
+  <section class="landing-hero">
+    <span class="eyebrow">Bilişim Teknolojileri Eğitim Portalı</span>
     <h1>Bilişim Atölyesi</h1>
-  </div>
-  <div class="class-grid">
-    <a class="class-card" href="atolye.html">
-      <span class="ico">🛠️</span>
-      <h2>Bilgisayar Teknik Servis Eleman Yardımcısı</h2>
+    <p>Devam etmek için sınıfını seç. İlerlemen otomatik olarak bu cihazda kaydedilir.</p>
+  </section>
+
+  <section class="class-choice-grid" aria-label="Sınıf seçimi">
+    <a class="class-choice-card atolye" href="atolye.html">
+      <div class="class-choice-top">
+        <span class="class-choice-ico" aria-hidden="true">🛠️</span>
+        <span class="tag ex">10 Etkileşimli Etkinlik</span>
+      </div>
+      <div>
+        <h2>Bilgisayar Teknik Servis Eleman Yardımcısı</h2>
+        <p style="margin-top:6px">Donanım tanıma, kablo eşleştirme, dosya düzenleme, dijital güvenlik ve atölye etkinlikleri.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>İlerleme</span>
+          <span data-course-text="atolye">0 / 55 yıldız</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill success" data-course-bar="atolye" style="width:0%"></div>
+        </div>
+      </div>
+      <div class="class-choice-cta">
+        <span class="btn ex full">Sınıfa Gir →</span>
+      </div>
     </a>
-    <a class="class-card" href="11a.html">
-      <span class="ico">💻</span>
-      <h2>11-A Bilişim</h2>
+
+    <a class="class-choice-card sinif-11a" href="11a.html">
+      <div class="class-choice-top">
+        <span class="class-choice-ico" aria-hidden="true">💻</span>
+        <span class="tag">Ders Notları &amp; Soru Çöz</span>
+      </div>
+      <div>
+        <h2>11-A Bilişim</h2>
+        <p style="margin-top:6px">Mikrodenetleyici, Mobil Uygulamalar, Grafik ve Canlandırma konu anlatımları, alıştırmalar ve testler.</p>
+      </div>
+      <div class="progress-wrap">
+        <div class="progress-meta">
+          <span>Genel İlerleme</span>
+          <span><span data-stat="topics">0 / 28</span> (<span data-stat="percent">%0</span>)</span>
+        </div>
+        <div class="progress-track">
+          <div class="progress-fill" data-overall-fill style="width:0%"></div>
+        </div>
+      </div>
+      <div class="class-choice-cta">
+        <span class="btn full">Sınıfa Gir →</span>
+      </div>
     </a>
-  </div>
-</div>
+  </section>
+</main>
+
+<script src="js/platform.js"></script>
 </body>
 </html>
